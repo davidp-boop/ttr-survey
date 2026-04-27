@@ -1,0 +1,3544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tru-Trac | FY2027 Revenue Forecast Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1923;--ink2:#2c3e50;--ink3:#5a6a7a;--ink4:#8899aa;
+  --paper:#f8f6f1;--paper2:#efecea;--paper3:#e6e2db;
+  --gold:#b8860b;--gold-l:#f5e6b8;--gold-d:#9a7209;
+  --green:#1a6b3a;--green-l:#d1fae5;
+  --red:#c0392b;--red-l:#fee2e2;
+  --amber:#b45309;--amber-l:#fef3c7;
+  --blue:#1a3a6b;--blue-l:#dbeafe;
+  --purple:#5b21b6;--purple-l:#ede9fe;
+  --teal:#0f766e;--teal-l:#ccfbf1;
+  --border:#d4cfc8;--white:#fff;
+  --shadow:0 2px 16px rgba(15,25,35,.08);--r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.6}
+#landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;text-align:center}
+.logo{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--ink);letter-spacing:-.03em;margin-bottom:8px}
+.logo span{color:var(--gold)}
+#landing>p{color:var(--ink3);margin-bottom:32px;max-width:420px;font-size:.9rem}
+.pill-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.pill{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:8px 20px;font-size:.82rem;cursor:pointer;transition:all .15s;color:var(--ink2);text-decoration:none;font-family:inherit}
+.pill:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+#survey{display:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.topbar{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:14px;min-height:52px}
+.tb-brand{font-family:'DM Serif Display',serif;font-size:.95rem;color:var(--ink);white-space:nowrap;flex-shrink:0}
+.tb-brand span{color:var(--gold)}
+.tb-rep{font-size:.72rem;font-weight:600;color:var(--ink3);padding:3px 10px;background:var(--paper2);border-radius:20px;white-space:nowrap;flex-shrink:0}
+.prog-wrap{flex:1}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.62rem;color:var(--ink3);margin-bottom:3px}
+.prog-track{height:4px;background:var(--paper2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease;width:0}
+.hero{padding:40px 0 24px;border-bottom:2px solid var(--ink);margin-bottom:32px}
+.eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-name{font-family:'DM Serif Display',serif;font-size:2.8rem;line-height:1.1;color:var(--ink);margin-bottom:6px;letter-spacing:-.03em}
+.hero-role{font-size:.82rem;color:var(--ink3);margin-bottom:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.stat{background:var(--white);padding:13px 16px}
+.stat .lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:3px}
+.stat .val{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--ink);line-height:1}
+.stat .sub{font-size:.64rem;color:var(--ink4);margin-top:2px}
+.stat.gold .val{color:var(--gold)}.stat.grn .val{color:var(--green)}
+.terr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.terr-tag{font-size:.68rem;padding:3px 10px;background:var(--paper2);border:1px solid var(--border);border-radius:12px;color:var(--ink2)}
+.terr-tag b{color:var(--ink)}
+.bmh-hero{font-size:.72rem;color:var(--blue);background:var(--blue-l);border-left:3px solid var(--blue);padding:8px 14px;border-radius:0 4px 4px 0;margin-top:10px}
+.section{margin-bottom:40px}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sec-tag{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;background:var(--ink);color:var(--white);border-radius:3px;flex-shrink:0}
+.sec-hdr h2{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);font-weight:400}
+.sec-desc{font-size:.76rem;color:var(--ink3);margin-bottom:16px;padding:9px 13px;background:var(--paper2);border-radius:4px;border-left:3px solid var(--border);line-height:1.5}
+.qcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .2s}
+.qcard:focus-within{border-color:var(--gold)}
+.qnum{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.qtext{font-size:.9rem;font-weight:500;color:var(--ink);margin-bottom:12px;line-height:1.5}
+.qtype{font-size:.62rem;color:var(--ink4);margin-bottom:10px;font-style:italic}
+.why{font-size:.66rem;color:var(--ink4);margin-top:10px;padding-top:9px;border-top:1px dashed var(--border)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.84rem;color:var(--ink2);transition:all .15s}
+.opt:hover{border-color:var(--gold);background:var(--gold-l)}
+.opt input{accent-color:var(--gold);width:14px;height:14px;flex-shrink:0}
+.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+@media(max-width:540px){.cbgrid{grid-template-columns:1fr}}
+textarea,.tinput{width:100%;border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:.84rem;color:var(--ink);background:var(--paper);outline:none;transition:border-color .15s}
+textarea{resize:vertical;min-height:88px}
+textarea:focus,.tinput:focus{border-color:var(--gold);background:var(--white)}
+textarea.req-cmt{border-color:var(--red)!important;background:#fff8f8}
+textarea.req-cmt::placeholder{color:var(--red)}
+.sfield{margin-bottom:9px}
+.sfield label{display:block;font-size:.75rem;font-weight:600;color:var(--ink2);margin-bottom:3px}
+.cft-summary{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cft-stat{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:10px 14px;flex:1;min-width:120px}
+.cft-stat .lbl{font-size:.58rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink4);margin-bottom:2px}
+.cft-stat .val{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--ink)}
+.cft-stat.tgt .val{color:var(--gold)}.cft-stat.fc .val{color:var(--green)}.cft-stat.gap .val{color:var(--red)}
+.cft-wrap{overflow-x:auto;margin-bottom:8px}
+.cft{width:100%;border-collapse:collapse;font-size:.75rem}
+.cft th{background:var(--ink);color:var(--white);padding:8px 9px;text-align:left;font-weight:600;font-size:.63rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.cft th.r{text-align:right}
+.cft td{padding:6px 9px;border-bottom:1px solid var(--paper3);vertical-align:top}
+.cft tr:hover td{background:var(--paper2)}
+.cft .th-row td{background:var(--ink2);color:var(--white);font-weight:700;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px}
+.cft .ch-row td{background:var(--teal);color:var(--white);font-weight:700;font-size:.68rem;text-transform:uppercase;padding:5px 9px}
+.cft .bh-row td{background:var(--purple);color:var(--white);font-weight:700;font-size:.68rem;text-transform:uppercase;padding:5px 9px}
+.cft .data-ch td{background:var(--teal-l)}
+.cft .data-bh td{background:var(--purple-l)}
+.cft .dormant td{opacity:.6}
+.cft .cname{font-size:.76rem;font-weight:500}
+.cft .cnote{font-size:.62rem;color:var(--amber);margin-top:2px}
+.cft .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3);font-size:.74rem}
+.fc-inp{width:110px;border:1px solid var(--border);border-radius:4px;padding:5px 8px;font-size:.78rem;text-align:right;font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);transition:border-color .2s}
+.fc-inp:focus{border-color:var(--gold);background:var(--white);outline:none}
+.fc-inp.dw{border-color:var(--amber)!important;background:var(--amber-l)}
+.fc-inp.df{border-color:var(--red)!important;background:var(--red-l)}
+.cc-ta{width:160px;min-height:42px;font-size:.72rem;padding:5px 7px;border-radius:4px;resize:vertical}
+.rn{font-size:.6rem;color:var(--red);margin-top:2px;display:none}
+.dbadge{display:inline-block;font-size:.58rem;padding:1px 5px;border-radius:3px;font-weight:700}
+.dw2{background:var(--amber-l);color:var(--amber)}
+.df2{background:var(--red-l);color:var(--red)}
+.dok{background:var(--green-l);color:var(--green)}
+.cft .tot-row td{background:var(--paper3);font-weight:700;border-top:2px solid var(--border);font-size:.76rem}
+.add-btn{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--green);background:none;border:1px dashed var(--green);border-radius:4px;padding:4px 10px;cursor:pointer;transition:all .15s;font-family:inherit}
+.add-btn:hover{background:var(--green-l)}
+.new-row td{background:#f0fdf4}
+.del-btn{background:none;border:none;color:var(--red);cursor:pointer;font-size:.8rem;padding:2px 6px;border-radius:3px;font-family:inherit}
+.del-btn:hover{background:var(--red-l)}
+.name-inp{width:160px;font-size:.76rem;padding:5px 8px}
+.bmh-card{background:var(--blue-l);border:1px solid #93c5fd;border-radius:var(--r);padding:14px 18px;margin-bottom:10px}
+.bmh-title{font-size:.7rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.bmh-row{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:start;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid #bfdbfe}
+.bmh-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.bi{font-size:.82rem;font-weight:600;color:var(--blue)}
+.bp{font-size:.68rem;color:var(--ink3);margin-top:1px}
+.bc{font-size:.65rem;color:var(--ink4);margin-top:1px}
+.bmh-amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bmh-inp{width:120px;border:1px solid #93c5fd;border-radius:4px;padding:6px 9px;font-size:.82rem;text-align:right;font-family:inherit;background:var(--white);color:var(--ink)}
+.bmh-inp:focus{border-color:var(--blue);outline:none}
+.bmh-inp.changed{border-color:var(--amber)!important}
+.bmh-ta{width:120px;min-height:48px;font-size:.68rem;padding:4px 6px;border-radius:4px;border:1px solid #93c5fd;resize:vertical;font-family:inherit}
+.bmh-ta.req{border-color:var(--red)!important;background:#fff8f8}
+.bmh-orig{font-size:.6rem;color:var(--ink4);text-align:right}
+.submit-box{background:var(--ink);border-radius:var(--r);padding:28px;text-align:center;margin-top:40px}
+.submit-box h3{font-family:'DM Serif Display',serif;color:var(--white);font-size:1.3rem;margin-bottom:6px}
+.submit-box p{color:rgba(255,255,255,.5);font-size:.78rem;margin-bottom:18px}
+.btn-sub{background:var(--gold);color:var(--white);border:none;border-radius:6px;padding:12px 40px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-sub:hover{background:var(--gold-d);transform:translateY(-1px)}
+.btn-sub:disabled{opacity:.5;cursor:not-allowed;transform:none}
+#sub-status{margin-top:12px;font-size:.78rem;padding:9px 14px;border-radius:6px;display:none}
+#sub-status.ok{background:var(--green-l);color:var(--green);display:block}
+#sub-status.err{background:var(--red-l);color:var(--red);display:block}
+.rtable{width:100%;border-collapse:collapse}
+.rtable th{background:var(--paper2);color:var(--ink2);padding:7px 8px;font-size:.68rem;font-weight:600;text-align:left;border-bottom:1px solid var(--border)}
+.rtable td{padding:3px}
+.rtable input,.rtable select{width:100%;border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:.78rem;font-family:inherit;color:var(--ink);background:var(--paper)}
+</style>
+</head>
+<body>
+
+<div id="landing">
+  <div class="logo">Tru&#8209;Trac <span>Rollers</span></div>
+  <p>FY2027 Revenue Forecast Survey &mdash; select your name below to open your personalised survey.</p>
+  <div class="pill-grid" id="pills"></div>
+</div>
+
+<div id="survey">
+  <div class="topbar">
+    <div class="tb-brand">Tru&#8209;Trac <span>Rollers</span></div>
+    <div class="tb-rep" id="trep"></div>
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span>Completion</span><span id="ppct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+    </div>
+  </div>
+  <div class="wrap" id="swrap"></div>
+</div>
+
+<script>
+/* All data embedded below */
+var REPS = [
+  {
+    "id": "DOUW",
+    "full": "Douw Laubscher",
+    "role": "FAE / Account Manager",
+    "countries": "South Africa (Rustenburg) \u00b7 Spain \u00b7 Mozambique",
+    "fy26": 13276385.0,
+    "fy26_fmt": "R13.3M",
+    "final_target": 22147000.0,
+    "final_target_fmt": "R22.1M",
+    "base_target": 21347000.0,
+    "bmh_added": 800000.0,
+    "bmh_breakdown": {
+      "NORTH WEST (Rustenburg)": 800000
+    },
+    "bmh_alloc": [
+      {
+        "label": "North West / Rustenburg BMH",
+        "amount": 800000,
+        "products": "BS/MD",
+        "customers": "Groote Geluk, EPL, Amandelbult"
+      }
+    ],
+    "territory_breakdown": {
+      "RUSTENBURG": 10747000,
+      "SPAIN": 3500000,
+      "MOZAMBIQUE": 7100000
+    },
+    "customers": [
+      {
+        "customer": "Cullinun Petra Diamonds",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1890000.0
+      },
+      {
+        "customer": "EASTERN PLATINUM LIMITED (PTY)LTD",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 165332.0,
+        "fy27_budget": 200000.0
+      },
+      {
+        "customer": "ELAND PLATINUM (PTY) LTD - NORTHAM",
+        "territory": "RUSTENBURG",
+        "fy25": 1684773.0,
+        "fy26": 3082538.0,
+        "fy27_budget": 1880000.0
+      },
+      {
+        "customer": "ESKOM HOLDINGS SOC LTD - MEDUPI",
+        "territory": "RUSTENBURG",
+        "fy25": 1068950.0,
+        "fy26": 0.0,
+        "fy27_budget": 200000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - BOSHOEK SMELTER",
+        "territory": "RUSTENBURG",
+        "fy25": 55991.26,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Glencore Rhovan",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 414000.0
+      },
+      {
+        "customer": "HOOD BEE TRADING AND PROJECTS CC",
+        "territory": "RUSTENBURG",
+        "fy25": 134450.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Idwala Industrial Holdings - Phalaborwa",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 79540.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MALVERN ENGINEERING WORKS (PTY) LTD",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 20181.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MINERALS OPERATIONS EXECUTIVE (PTY) LTD. - KROONDAL PLATINUM MINE",
+        "territory": "RUSTENBURG",
+        "fy25": 257160.0,
+        "fy26": 461498.0,
+        "fy27_budget": 560000.0
+      },
+      {
+        "customer": "MUDAVAZWI PTY LTD",
+        "territory": "RUSTENBURG",
+        "fy25": 88580.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "NEDAN OILS AND PROTEINS (Pty) Ltd",
+        "territory": "RUSTENBURG",
+        "fy25": 51726.0,
+        "fy26": 4570.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "NOKENG FLUORSPAR MINE (RF) (PTY)LTD",
+        "territory": "RUSTENBURG",
+        "fy25": 335142.62,
+        "fy26": 0.0,
+        "fy27_budget": 289000.0
+      },
+      {
+        "customer": "NORTHAM PLATINUM LTD",
+        "territory": "RUSTENBURG",
+        "fy25": 454948.0,
+        "fy26": 504935.0,
+        "fy27_budget": 650000.0
+      },
+      {
+        "customer": "PPC Dwaalboom",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "PPC Hercules Pretoria",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 320000.0
+      },
+      {
+        "customer": "Samancor T.C Smelters",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 150000.0
+      },
+      {
+        "customer": "Samancor Western Chrome",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 310000.0
+      },
+      {
+        "customer": "Sibanye Rustenburg Mines WLTR",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 146000.0
+      },
+      {
+        "customer": "Sibanye Western Platinum",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1150000.0
+      },
+      {
+        "customer": "Siyanda Bakgatla Platinum",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 840000.0
+      },
+      {
+        "customer": "Valtera Amandelbult",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 400000.0
+      },
+      {
+        "customer": "Valtera Waterval Smelters",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 546000.0
+      },
+      {
+        "customer": "Vergenoeg Mine",
+        "territory": "RUSTENBURG",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 452000.0
+      },
+      {
+        "customer": "MASAN\u00c9S SERVINDUSTRIA | LLEIDA",
+        "territory": "SPAIN",
+        "fy25": 1457954.06,
+        "fy26": 1423674.97,
+        "fy27_budget": 3500000.0
+      },
+      {
+        "customer": "AFRICA TRADING (PTY) LTD",
+        "territory": "MOZAMBIQUE",
+        "fy25": 237974.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "BMG",
+        "territory": "MOZAMBIQUE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0
+      },
+      {
+        "customer": "CONVEYOR ROLLERS SOLUTIONS",
+        "territory": "MOZAMBIQUE",
+        "fy25": 0.0,
+        "fy26": 248052.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "KENMARE MOMA PROCESSING LIMITED",
+        "territory": "MOZAMBIQUE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0
+      },
+      {
+        "customer": "M&F TRADING LDA",
+        "territory": "MOZAMBIQUE",
+        "fy25": 1074519.55,
+        "fy26": 21875.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "OUTOTEC LDA",
+        "territory": "MOZAMBIQUE",
+        "fy25": 459881.04,
+        "fy26": 798714.4,
+        "fy27_budget": 1200000.0
+      },
+      {
+        "customer": "TEGA INDUSTRIES AFRICA (PTY) LTD",
+        "territory": "MOZAMBIQUE",
+        "fy25": 0.0,
+        "fy26": 6465474.28,
+        "fy27_budget": 9000000.0
+      }
+    ]
+  },
+  {
+    "id": "JACO",
+    "full": "Jaco Zeeman",
+    "role": "FAE / Account Manager",
+    "countries": "South Africa (Central) \u00b7 Lesotho",
+    "fy26": 11103445.0,
+    "fy26_fmt": "R11.1M",
+    "final_target": 15618192.0,
+    "final_target_fmt": "R15.6M",
+    "base_target": 13118192.0,
+    "bmh_added": 2500000.0,
+    "bmh_breakdown": {
+      "CENTRAL SA": 2500000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Central SA BMH",
+        "amount": 2500000,
+        "products": "BS/MD",
+        "customers": "Harmony, Tshepong, Gold 1 Modder, Sibanye"
+      }
+    ],
+    "territory_breakdown": {
+      "CENTRAL": 12500000,
+      "LESOTHO": 618192
+    },
+    "customers": [
+      {
+        "customer": "ALLIANCE CONVEYING SYSTEMS (Pty)Ltd.",
+        "territory": "CENTRAL",
+        "fy25": 64033.0,
+        "fy26": 640337.95,
+        "fy27_budget": 788124.0
+      },
+      {
+        "customer": "ARDAGH GLASS PACKAGING SOUTH AFRICA (PTY) LTD",
+        "territory": "CENTRAL",
+        "fy25": 418784.82,
+        "fy26": 475426.5,
+        "fy27_budget": 985110.0
+      },
+      {
+        "customer": "AVGOLD LIMITED",
+        "territory": "CENTRAL",
+        "fy25": 97333.4,
+        "fy26": 6579509.0,
+        "fy27_budget": 345600.0
+      },
+      {
+        "customer": "ArcelorMittal South Africa",
+        "territory": "CENTRAL",
+        "fy25": 124600.0,
+        "fy26": 168150.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "CONVEYTRAC (PTY) LTD",
+        "territory": "CENTRAL",
+        "fy25": 46392.0,
+        "fy26": 0.0,
+        "fy27_budget": 51024.0
+      },
+      {
+        "customer": "DANGOTE CEMENT SOUTH AFRICA (PTY) LTD",
+        "territory": "CENTRAL",
+        "fy25": 1510.0,
+        "fy26": 31332.0,
+        "fy27_budget": 41592.0
+      },
+      {
+        "customer": "Eftekhari Trading Co",
+        "territory": "CENTRAL",
+        "fy25": 0.0,
+        "fy26": 957839.82,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Ekapa Minerals",
+        "territory": "CENTRAL",
+        "fy25": 74138.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "FREEGOLD (HARMONY) (PTY) LTD",
+        "territory": "CENTRAL",
+        "fy25": 552264.66,
+        "fy26": 755147.0,
+        "fy27_budget": 1439592.0
+      },
+      {
+        "customer": "FRYS METALS A DIVISION OF LEADX (PTY) LTD",
+        "territory": "CENTRAL",
+        "fy25": 0.0,
+        "fy26": 108226.0,
+        "fy27_budget": 114000.0
+      },
+      {
+        "customer": "GILDENVRUG ANGEL STUD",
+        "territory": "CENTRAL",
+        "fy25": 7920.53,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "GOLDEN CORE TRADE AND INVEST (PTY) LTD (Mphoneg Mine)",
+        "territory": "CENTRAL",
+        "fy25": 288776.0,
+        "fy26": 269038.2,
+        "fy27_budget": 505992.0
+      },
+      {
+        "customer": "HARMONY MOAB KHOTSONG OPERATIONS (PTY)",
+        "territory": "CENTRAL",
+        "fy25": 36350.0,
+        "fy26": 486066.0,
+        "fy27_budget": 437172.0
+      },
+      {
+        "customer": "Heinkin Strecker",
+        "territory": "CENTRAL",
+        "fy25": 5368.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "LIQHOBONG MINING DEVELOPMENT CO. (PTY)LTD",
+        "territory": "LESOTHO",
+        "fy25": 274336.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MINOPEX LESOTHO (PTY) LTD",
+        "territory": "LESOTHO",
+        "fy25": 741672.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "STORM MOUNTAIN DIAMONDS",
+        "territory": "LESOTHO",
+        "fy25": 238531.5,
+        "fy26": 303065.0,
+        "fy27_budget": 282192.0
+      },
+      {
+        "customer": "Titan Cement Company S.A",
+        "territory": "LESOTHO",
+        "fy25": 0.0,
+        "fy26": 329307.33,
+        "fy27_budget": 336000.0
+      }
+    ]
+  },
+  {
+    "id": "THEO",
+    "full": "Theo Van Huyssteen",
+    "role": "FAE / Account Manager",
+    "countries": "South Africa (Kuruman) \u00b7 Namibia",
+    "fy26": 22199796.0,
+    "fy26_fmt": "R22.2M",
+    "final_target": 25500000.0,
+    "final_target_fmt": "R25.5M",
+    "base_target": 22500000.0,
+    "bmh_added": 3500000,
+    "bmh_breakdown": {
+      "NORTHERN CAPE (Kuruman)": 2000000,
+      "NAMIBIA": 1000000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Northern Cape BMH (Kuruman)",
+        "amount": 2000000,
+        "products": "BS/MD/RP",
+        "customers": "Black Rock, Khumani, Idwala, South 32, Sishen"
+      },
+      {
+        "label": "Namibia BMH (Ecotech confirmed R1.5M)",
+        "amount": 1500000,
+        "products": "BS/MD/RP",
+        "customers": "Ecotech, Husab Mine, Rossing, Dundee, B2 Gold"
+      }
+    ],
+    "territory_breakdown": {
+      "KURUMAN": 18500000,
+      "NAMIBIA": 4000000
+    },
+    "customers": [
+      {
+        "customer": "TTS-ASSMANG (PTY) LTD - KHUMANI IRON ORE",
+        "fy25": 4819005.81,
+        "fy26": 5333146.6,
+        "fy27_budget": 5327023.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "HOTAZEL MANGANESE MINES (PTY) LTD.",
+        "fy25": 2458050.03,
+        "fy26": 2584216.66,
+        "fy27_budget": 3084311.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "BLACK MOUNTAIN MINING (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 2121244.5,
+        "fy27_budget": 2118809.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "ASSMANG (PTY) LTD - BRMO",
+        "fy25": 815074.0,
+        "fy26": 1697639.3,
+        "fy27_budget": 1015067.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "UNITED MANGANESE OF KALAHARI (PTY) LTD",
+        "fy25": 1203159.0,
+        "fy26": 1676188.08,
+        "fy27_budget": 1420364.4,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "TTS-SOUTH32 HOTAZEL MANGANESE MINES",
+        "fy25": 2395459.75,
+        "fy26": 1404753.39,
+        "fy27_budget": 1392271.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "TruTrac Supplies (Pty) Ltd",
+        "fy25": 0.0,
+        "fy26": 990626.0,
+        "fy27_budget": 989489.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "ASSMANG (PTY) LIMITED - KHUMANI MINE",
+        "fy25": 380119.32,
+        "fy26": 778276.17,
+        "fy27_budget": 700477.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "SISHEN IRON ORE COMPANY (PTY)LTD - KOLOMELA",
+        "fy25": 694956.23,
+        "fy26": 625244.6,
+        "fy27_budget": 624527.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "SISHEN IRON ORE COMPANY PTY LTD",
+        "fy25": 208936.0,
+        "fy26": 572403.0,
+        "fy27_budget": 499622.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "IDWALA INDUSTRIAL HOLDINGS (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 483793.0,
+        "fy27_budget": 483237.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "Wild Bulls Procurement (Pty) Ltd",
+        "fy25": 0.0,
+        "fy26": 106970.95,
+        "fy27_budget": 117667.98,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "TTS - ASSMANG (PTY) LTD - BLACK ROCK MINING OPERATION",
+        "fy25": 0.0,
+        "fy26": 53722.8,
+        "fy27_budget": 56408.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "AFRICAN MINING & CRUSHING SA",
+        "fy25": 12914.0,
+        "fy26": 51513.0,
+        "fy27_budget": 38812.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "KALAGADI MANGANESE (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 41529.0,
+        "fy27_budget": 43605.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "ASSMANG (PTY) LIMITED- BEESHOEK IRON ORE",
+        "fy25": 82566.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "SISHEN IRON ORE COMPANY (PTY) LTD.",
+        "fy25": 1170.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "Black Mountain Mining (Pty) Ltd",
+        "fy25": 920281.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "Idwala Industrial Holdings (PTY) LTD",
+        "fy25": 522107.0,
+        "fy26": 0.0,
+        "fy27_budget": 513386.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "CRUSHPLANT _AND_ UTILITY SPARES CC",
+        "fy25": 122649.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "Ekapa Minerals",
+        "fy25": 74138.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "KURUMAN"
+      },
+      {
+        "customer": "CRUSHPLANT _AND_ UTILITY SPARES CC",
+        "territory": "NAMIBIA",
+        "fy25": 1232817.19,
+        "fy26": 482002.65,
+        "fy27_budget": 1074338.0
+      },
+      {
+        "customer": "ECOTECH (PTY) LTD",
+        "territory": "NAMIBIA",
+        "fy25": 0.0,
+        "fy26": 332946.7,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "NAMIB TRADING CC (CRU001(C))",
+        "territory": "NAMIBIA",
+        "fy25": 3880397.97,
+        "fy26": 2863579.56,
+        "fy27_budget": 2911410.0
+      }
+    ]
+  },
+  {
+    "id": "EPHRAIM",
+    "full": "Ephraim Mogatshane",
+    "role": "FAE / Account Manager",
+    "countries": "South Africa (Mpumalanga)",
+    "fy26": 5747908.0,
+    "fy26_fmt": "R5.7M",
+    "final_target": 12900829.0,
+    "final_target_fmt": "R12.9M",
+    "base_target": 10900829.0,
+    "bmh_added": 2000000.0,
+    "bmh_breakdown": {
+      "MIDDELBURG (Mpumalanga)": 2000000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Middelburg / Mpumalanga BMH",
+        "amount": 2000000,
+        "products": "BS/MD/RP",
+        "customers": "Glencore Tweefontein, Novaboard, RCL Foods, Kusile"
+      }
+    ],
+    "territory_breakdown": {
+      "MPUMALANGA": 10900829
+    },
+    "customers": [
+      {
+        "customer": "ACCUMANUFACTURE SUPPLY (PTY) LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 88590.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "AFRO BERRY 90",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 271773.9,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICE NELSPURIT",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1175000.0
+      },
+      {
+        "customer": "BREC LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 1246937.3,
+        "fy26": 3109993.06,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "CDK TRADING SOLUTIONS (PTY) LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 387075.6,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "COLUMBUS STAINLESS PTY LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 13446.0,
+        "fy26": 0.0,
+        "fy27_budget": 32000.0
+      },
+      {
+        "customer": "CONVEYOR TECHNOLOGIES",
+        "territory": "MPUMALANGA",
+        "fy25": 109422.4,
+        "fy26": 100000.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "DITSWANELO CONSULTANT",
+        "territory": "MPUMALANGA",
+        "fy25": 32340.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "EXXARO COAL MPUMALANGA PTY LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 359707.0,
+        "fy27_budget": 249790.0
+      },
+      {
+        "customer": "EXXARO COAL MPUMALANGA PTY LTD - MATLA MINE",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 455237.0
+      },
+      {
+        "customer": "Emenem Industrial (PTY) Ltd",
+        "territory": "MPUMALANGA",
+        "fy25": 21573.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Enterprise Compaore Halidou Et Fils",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 871066.62,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "FRASER ALEXANDER (PTY) LTD. LURCO",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1010000.0
+      },
+      {
+        "customer": "FRASER ALEXANDER (PTY) LTD. VLAKVARKFONTEIN",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 106866.0
+      },
+      {
+        "customer": "FRASER ALEXANDER KLIPSPURIT",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 429200.0
+      },
+      {
+        "customer": "FRASER ALEXANDER SOUTH ESKOM",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 700000.0
+      },
+      {
+        "customer": "GENET MINERAL PROCESSING (PTY) LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 9444.0,
+        "fy26": 30048.0,
+        "fy27_budget": 77000.0
+      },
+      {
+        "customer": "GLENCORE GGV",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 605400.0
+      },
+      {
+        "customer": "GLENCORE TWEENFONTIEN",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 995000.0
+      },
+      {
+        "customer": "GLISA/INGWENYA MINERALS",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 272800.0
+      },
+      {
+        "customer": "GODRICH EMPIRE",
+        "territory": "MPUMALANGA",
+        "fy25": 30940.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Global Recovering (Pty) Ltd",
+        "territory": "MPUMALANGA",
+        "fy25": 3218.7,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Harsco Metals Ilanga (Pty) Limited",
+        "territory": "MPUMALANGA",
+        "fy25": 453375.0,
+        "fy26": 26013.0,
+        "fy27_budget": 110200.0
+      },
+      {
+        "customer": "IBUNTI TRADE 51 (PTY) LTD.",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 51837.34,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "INGWENYA MINERAL PROCESSING (PTY) LTD",
+        "territory": "MPUMALANGA",
+        "fy25": 569313.0,
+        "fy26": 540393.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "LANGA PROPERTIES AND PROJECTS PTYLTD",
+        "territory": "MPUMALANGA",
+        "fy25": 73508.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "NASONTI",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 785000.0
+      },
+      {
+        "customer": "PHOLA COAL",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 866000.0
+      },
+      {
+        "customer": "SAMANCOR MFC",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 455000.0
+      },
+      {
+        "customer": "SAPPI SOUTHERN AFRICA LIMITED -Ngodwana Mill",
+        "territory": "MPUMALANGA",
+        "fy25": 47148.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "THUNGELA GREENSIDE",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 600400.0
+      },
+      {
+        "customer": "THUNGELA NAVIGATION",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 500400.0
+      },
+      {
+        "customer": "TRANSALLOYS",
+        "territory": "MPUMALANGA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 450200.0
+      }
+    ]
+  },
+  {
+    "id": "CASSIE",
+    "full": "Cassie (Lucas Steyn)",
+    "role": "FAE / Account Manager",
+    "countries": "South Africa (Lydenburg)",
+    "fy26": 36561389.0,
+    "fy26_fmt": "R36.6M",
+    "final_target": 32284814.0,
+    "final_target_fmt": "R32.3M",
+    "base_target": 29284814.0,
+    "bmh_added": 3000000.0,
+    "bmh_breakdown": {
+      "LYDENBURG": 3000000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Lydenburg BMH",
+        "amount": 3000000,
+        "products": "BS/MD/RP",
+        "customers": "ECM Magareng, ECM Doornbosch, Tweefontein, Dwarsrivier, Marula"
+      }
+    ],
+    "territory_breakdown": {
+      "LYDENBURG": 29284814
+    },
+    "customers": [
+      {
+        "customer": "ALLPRONIX (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": 65794.4,
+        "fy27_budget": 180000.0
+      },
+      {
+        "customer": "Booysendal Platinum (Pty) Limited",
+        "territory": "LYDENBURG",
+        "fy25": 1449655.97,
+        "fy26": 368953.0,
+        "fy27_budget": 514814.0
+      },
+      {
+        "customer": "Brentwood Engineering",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -6090.62,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "EYESENSE PROCESSING SPV (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 171378.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "FANTIQUE TRADE 869 (PTY) LTD T/A PTS MATERIAL",
+        "territory": "LYDENBURG",
+        "fy25": 254472.49,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Foskor (PTY) LTD -PHALABORWA",
+        "territory": "LYDENBURG",
+        "fy25": 723840.8,
+        "fy26": 1216804.0,
+        "fy27_budget": 640000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - LION SMELTER",
+        "territory": "LYDENBURG",
+        "fy25": 392876.6,
+        "fy26": 565710.91,
+        "fy27_budget": 260000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - MAGARENG MINE",
+        "territory": "LYDENBURG",
+        "fy25": 2796474.36,
+        "fy26": 4464880.47,
+        "fy27_budget": 3650000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - THORNCLIFFE",
+        "territory": "LYDENBURG",
+        "fy25": 6720156.45,
+        "fy26": 6508291.24,
+        "fy27_budget": 2920000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - WESTERN MINES",
+        "territory": "LYDENBURG",
+        "fy25": 132109.0,
+        "fy26": 3290774.57,
+        "fy27_budget": 950000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE- HELENA MINE",
+        "territory": "LYDENBURG",
+        "fy25": 3592912.0,
+        "fy26": 3373844.05,
+        "fy27_budget": 2550000.0
+      },
+      {
+        "customer": "LEB ONE LOGISTICS AND DISTRIBUTION (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 10413.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "LSL Consulting (Pty) Ltd",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": 48474.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Modikwa Platinum Mine",
+        "territory": "LYDENBURG",
+        "fy25": 186431.38,
+        "fy26": 118075.9,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "PALABORA COPPER (PTY) LTD.",
+        "territory": "LYDENBURG",
+        "fy25": 710710.0,
+        "fy26": 1275632.0,
+        "fy27_budget": 470000.0
+      },
+      {
+        "customer": "RESEARCH & DEVELOPMENT",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -161310.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Rustenburg Platinum Mines Limited- Mototolo",
+        "territory": "LYDENBURG",
+        "fy25": 5360007.13,
+        "fy26": 4812332.27,
+        "fy27_budget": 4320000.0
+      },
+      {
+        "customer": "Rustenburg Platinum Mines Ltd - Polokwane Smelter",
+        "territory": "LYDENBURG",
+        "fy25": 335170.0,
+        "fy26": 1401135.5,
+        "fy27_budget": 1850000.0
+      },
+      {
+        "customer": "Samancor Chrome Ltd div Eastern Chrome Mines - LANNEX MINE",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -4000.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TTS-SAMANCOR CHROME SECTION MINE",
+        "territory": "LYDENBURG",
+        "fy25": 29181.6,
+        "fy26": 87148.8,
+        "fy27_budget": 1780000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR DOORNBOSCH",
+        "territory": "LYDENBURG",
+        "fy25": 941899.41,
+        "fy26": 4464885.42,
+        "fy27_budget": 4630000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR LANNEX",
+        "territory": "LYDENBURG",
+        "fy25": 759477.6,
+        "fy26": 527804.64,
+        "fy27_budget": 1110000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR TWEEFONTEIN",
+        "territory": "LYDENBURG",
+        "fy25": 2453055.48,
+        "fy26": 2868759.65,
+        "fy27_budget": 3460000.0
+      },
+      {
+        "customer": "TTS-TUBATSE ALLOYS (PTY)",
+        "territory": "LYDENBURG",
+        "fy25": 303117.84,
+        "fy26": 82971.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TUBATSE ALLOY (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 1824640.08,
+        "fy26": 270312.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TUBATSE CHROME (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 3135935.6,
+        "fy26": 628577.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TWO RIVERS PLATINUM PTY LTD",
+        "territory": "LYDENBURG",
+        "fy25": 30234.0,
+        "fy26": 156473.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Tubatse Alloy (Pty) Ltd",
+        "territory": "LYDENBURG",
+        "fy25": 912320.04,
+        "fy26": 135156.0,
+        "fy27_budget": 0.0
+      }
+    ]
+  },
+  {
+    "id": "GERHARD",
+    "full": "Gerhard Strydom",
+    "role": "Key Account Manager",
+    "countries": "Lydenburg \u00b7 VALE Malaysia \u00b7 VALE Oman",
+    "fy26": 54660372.0,
+    "fy26_fmt": "R54.7M",
+    "final_target": 32284814.0,
+    "final_target_fmt": "R32.3M",
+    "base_target": 29284814.0,
+    "bmh_added": 3000000.0,
+    "bmh_breakdown": {
+      "LYDENBURG": 3000000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Lydenburg BMH",
+        "amount": 3000000,
+        "products": "BS/MD/RP",
+        "customers": "ECM Magareng, ECM Doornbosch, Tweefontein, Dwarsrivier, Marula"
+      }
+    ],
+    "territory_breakdown": {
+      "LYDENBURG": 29284814
+    },
+    "customers": [
+      {
+        "customer": "ALLPRONIX (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": 65794.4,
+        "fy27_budget": 180000.0
+      },
+      {
+        "customer": "Booysendal Platinum (Pty) Limited",
+        "territory": "LYDENBURG",
+        "fy25": 1449655.97,
+        "fy26": 368953.0,
+        "fy27_budget": 514814.0
+      },
+      {
+        "customer": "Brentwood Engineering",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -6090.62,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "EYESENSE PROCESSING SPV (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 171378.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "FANTIQUE TRADE 869 (PTY) LTD T/A PTS MATERIAL",
+        "territory": "LYDENBURG",
+        "fy25": 254472.49,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Foskor (PTY) LTD -PHALABORWA",
+        "territory": "LYDENBURG",
+        "fy25": 723840.8,
+        "fy26": 1216804.0,
+        "fy27_budget": 640000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - LION SMELTER",
+        "territory": "LYDENBURG",
+        "fy25": 392876.6,
+        "fy26": 565710.91,
+        "fy27_budget": 260000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - MAGARENG MINE",
+        "territory": "LYDENBURG",
+        "fy25": 2796474.36,
+        "fy26": 4464880.47,
+        "fy27_budget": 3650000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - THORNCLIFFE",
+        "territory": "LYDENBURG",
+        "fy25": 6720156.45,
+        "fy26": 6508291.24,
+        "fy27_budget": 2920000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE - WESTERN MINES",
+        "territory": "LYDENBURG",
+        "fy25": 132109.0,
+        "fy26": 3290774.57,
+        "fy27_budget": 950000.0
+      },
+      {
+        "customer": "GLENCORE MERAFE VENTURE- HELENA MINE",
+        "territory": "LYDENBURG",
+        "fy25": 3592912.0,
+        "fy26": 3373844.05,
+        "fy27_budget": 2550000.0
+      },
+      {
+        "customer": "LEB ONE LOGISTICS AND DISTRIBUTION (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 10413.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "LSL Consulting (Pty) Ltd",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": 48474.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Modikwa Platinum Mine",
+        "territory": "LYDENBURG",
+        "fy25": 186431.38,
+        "fy26": 118075.9,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "PALABORA COPPER (PTY) LTD.",
+        "territory": "LYDENBURG",
+        "fy25": 710710.0,
+        "fy26": 1275632.0,
+        "fy27_budget": 470000.0
+      },
+      {
+        "customer": "RESEARCH & DEVELOPMENT",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -161310.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Rustenburg Platinum Mines Limited- Mototolo",
+        "territory": "LYDENBURG",
+        "fy25": 5360007.13,
+        "fy26": 4812332.27,
+        "fy27_budget": 4320000.0
+      },
+      {
+        "customer": "Rustenburg Platinum Mines Ltd - Polokwane Smelter",
+        "territory": "LYDENBURG",
+        "fy25": 335170.0,
+        "fy26": 1401135.5,
+        "fy27_budget": 1850000.0
+      },
+      {
+        "customer": "Samancor Chrome Ltd div Eastern Chrome Mines - LANNEX MINE",
+        "territory": "LYDENBURG",
+        "fy25": 0.0,
+        "fy26": -4000.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TTS-SAMANCOR CHROME SECTION MINE",
+        "territory": "LYDENBURG",
+        "fy25": 29181.6,
+        "fy26": 87148.8,
+        "fy27_budget": 1780000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR DOORNBOSCH",
+        "territory": "LYDENBURG",
+        "fy25": 941899.41,
+        "fy26": 4464885.42,
+        "fy27_budget": 4630000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR LANNEX",
+        "territory": "LYDENBURG",
+        "fy25": 759477.6,
+        "fy26": 527804.64,
+        "fy27_budget": 1110000.0
+      },
+      {
+        "customer": "TTS-SAMANCOR TWEEFONTEIN",
+        "territory": "LYDENBURG",
+        "fy25": 2453055.48,
+        "fy26": 2868759.65,
+        "fy27_budget": 3460000.0
+      },
+      {
+        "customer": "TTS-TUBATSE ALLOYS (PTY)",
+        "territory": "LYDENBURG",
+        "fy25": 303117.84,
+        "fy26": 82971.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TUBATSE ALLOY (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 1824640.08,
+        "fy26": 270312.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TUBATSE CHROME (PTY) LTD",
+        "territory": "LYDENBURG",
+        "fy25": 3135935.6,
+        "fy26": 628577.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TWO RIVERS PLATINUM PTY LTD",
+        "territory": "LYDENBURG",
+        "fy25": 30234.0,
+        "fy26": 156473.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "Tubatse Alloy (Pty) Ltd",
+        "territory": "LYDENBURG",
+        "fy25": 912320.04,
+        "fy26": 135156.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "VALE MALAYSIA MINERALS SDN. BHD.",
+        "territory": "MALAYSIA (VALE)",
+        "fy25": 5930999.52,
+        "fy26": 12452701.01,
+        "fy27_budget": 15020000.0
+      },
+      {
+        "customer": "VALE OMAN DISTRIBUTION CENTER LLC",
+        "territory": "OMAN (VALE)",
+        "fy25": 0.0,
+        "fy26": 4927483.75,
+        "fy27_budget": 5000000.0
+      },
+      {
+        "customer": "FABA - VALE OMAN",
+        "territory": "OMAN (VALE)",
+        "fy25": 0.0,
+        "fy26": 718798.41,
+        "fy27_budget": 1200000.0
+      }
+    ]
+  },
+  {
+    "id": "MULLER",
+    "full": "Muller Joubert",
+    "role": "FAE / Account Manager",
+    "countries": "Turkey \u00b7 Oman \u00b7 Saudi Arabia",
+    "fy26": 5028721.0,
+    "fy26_fmt": "R5.0M",
+    "final_target": 13800000.0,
+    "final_target_fmt": "R13.8M",
+    "base_target": 13800000.0,
+    "bmh_added": 0.0,
+    "bmh_breakdown": {},
+    "bmh_alloc": [],
+    "territory_breakdown": {
+      "OMAN": 6200000,
+      "TURKEY": 4000000,
+      "EGYPT": 1100000,
+      "SAUDI": 2500000
+    },
+    "customers": [
+      {
+        "customer": "TEMA",
+        "territory": "TURKEY",
+        "fy25": 1242613.37,
+        "fy26": 2841962.17,
+        "fy27_budget": 4000000.0
+      },
+      {
+        "customer": "EFTEKHARI TRADING CO",
+        "fy25": 0.0,
+        "fy26": 957839.82,
+        "fy27_budget": 2715712.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "CRAIG INTERNATIONAL",
+        "fy25": 143416.85,
+        "fy26": 740623.9,
+        "fy27_budget": 2099851.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "GENERAL INDUSTRIES CO. LTD",
+        "fy25": 0.0,
+        "fy26": 456291.47,
+        "fy27_budget": 1293699.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "GULF ENGINEERING & TECHNICAL SERVICES",
+        "fy25": 98065.22,
+        "fy26": 32003.92,
+        "fy27_budget": 90739.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "TEMA",
+        "fy25": 879456.35,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "US$ (New)",
+        "fy25": 231815.48,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "VASSILIKO CEMENT WORKS PUBLIC COMPANY LTD",
+        "fy25": 17569.19,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "OMAN"
+      },
+      {
+        "customer": "Saudi Arabia \u2014 New Business",
+        "territory": "SAUDI",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2500000.0
+      }
+    ]
+  },
+  {
+    "id": "GRANT",
+    "full": "Grant Klette",
+    "role": "Channel Manager",
+    "countries": "Richards Bay (direct) \u00b7 BSS/BMG Channel (all SA)",
+    "fy26": 9110292.0,
+    "fy26_fmt": "R9.1M",
+    "final_target": 6606400.0,
+    "final_target_fmt": "R6.6M",
+    "base_target": 5106400.0,
+    "bmh_added": 1500000.0,
+    "bmh_breakdown": {
+      "KZN (Richards Bay)": 1500000
+    },
+    "bmh_alloc": [
+      {
+        "label": "KZN / Richards Bay BMH",
+        "amount": 1500000,
+        "products": "RP/MD",
+        "customers": "Idwala, RBM"
+      }
+    ],
+    "territory_breakdown": {
+      "RICHARDS BAY": 5106400
+    },
+    "customers": [
+      {
+        "customer": "RICHARDS BAY COAL TERMINAL (PTY) LTD",
+        "fy25": 579539.65,
+        "fy26": 2108072.91,
+        "fy27_budget": 2984839.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "PG BISON (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 361595.0,
+        "fy27_budget": 511985.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-AFRISAM SA (PTY) LTD -VERULAM",
+        "fy25": 89415.1,
+        "fy26": 223313.4,
+        "fy27_budget": 316191.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TruTrac Supplies (Pty) Ltd",
+        "fy25": 0.0,
+        "fy26": 211658.65,
+        "fy27_budget": 299689.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-TRANSNET PORT TERMINALS RICHARDSBAY",
+        "fy25": 3477885.34,
+        "fy26": 108986.4,
+        "fy27_budget": 154315.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "NATIONAL ASPHALT (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 103680.0,
+        "fy27_budget": 146801.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "K & R HOSE & INDUSTRIAL SUPPLIES",
+        "fy25": 606603.22,
+        "fy26": 95503.0,
+        "fy27_budget": 135224.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-AFRISAM (SA) (PTY) LTD - COEDMORE",
+        "fy25": 76661.1,
+        "fy26": 86901.3,
+        "fy27_budget": 123044.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-Umfolozi Sugar Mill (Pty) Ltd",
+        "fy25": 48968.1,
+        "fy26": 68721.3,
+        "fy27_budget": 97303.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "ARCELORMITTAL SOUTH AFRICA LIMITED- LSP NEWCASTLE",
+        "fy25": 0.0,
+        "fy26": 68338.0,
+        "fy27_budget": 96760.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-TRONOX KZN SANDS (PTY) LTD",
+        "fy25": 48565.8,
+        "fy26": 57209.4,
+        "fy27_budget": 81003.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "ITALIA ENGINEERING",
+        "fy25": 14447.0,
+        "fy26": 48813.0,
+        "fy27_budget": 69115.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "KZN MARKETING (PTY) LTD",
+        "fy25": 0.0,
+        "fy26": 42192.0,
+        "fy27_budget": 59740.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "BAYFIBRE (PTY) LTD",
+        "fy25": 26312.1,
+        "fy26": 21463.0,
+        "fy27_budget": 30390.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "SA Hose and Belting",
+        "fy25": 229028.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "RUBCON INDUSTRIAL SERVICES (PTY) LTD",
+        "fy25": 24222.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-AFRISAM (SA) (PTY) LTD - Pietermaritzburg",
+        "fy25": 26384.4,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "TTS-ZULULAND ANTHRACITE COLLIERY (PTY) LTD.",
+        "fy25": 113067.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0,
+        "territory": "RICHARDS BAY"
+      },
+      {
+        "customer": "BEARING MAN GROUP (PTY) LTD - BRITS",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 0.0,
+        "fy26": 47570.0,
+        "fy27_budget": 12965.0
+      },
+      {
+        "customer": "BEARING MAN GROUP (PTY) LTD - JHB",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 1357265.7,
+        "fy26": 924797.75,
+        "fy27_budget": 252041.0
+      },
+      {
+        "customer": "BEARING MAN GROUP (PTY)LTD - PORT ELIZABETH",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 522630.0,
+        "fy26": 409752.0,
+        "fy27_budget": 111672.0
+      },
+      {
+        "customer": "BEARING MAN GROUP (PTY)LTD - RICHARDS BAY",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 433908.2,
+        "fy26": 536280.55,
+        "fy27_budget": 146156.0
+      },
+      {
+        "customer": "BEARING MAN GROUP LIMITED ZAMBIA",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 0.0,
+        "fy26": 230626.74,
+        "fy27_budget": 62854.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICES - DURBAN",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 0.0,
+        "fy26": 1837802.7,
+        "fy27_budget": 500869.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICES - NELSPRUIT",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 0.0,
+        "fy26": 697631.26,
+        "fy27_budget": 190130.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICES - PORT ELIZABETH",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 1238376.76,
+        "fy26": 322807.4,
+        "fy27_budget": 87977.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICES -CAPETOWN",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 236836.72,
+        "fy26": 363635.2,
+        "fy27_budget": 99104.0
+      },
+      {
+        "customer": "BELTING SUPPLY SERVICES -JHB",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 293527.99,
+        "fy26": 132940.8,
+        "fy27_budget": 36231.0
+      },
+      {
+        "customer": "Belting Supply Services - Durban",
+        "territory": "BSS / BMG CHANNEL (SA)",
+        "fy25": 1148564.88,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      }
+    ]
+  },
+  {
+    "id": "GUY",
+    "full": "Guy Fitt",
+    "role": "SA Sales Manager",
+    "countries": "Australia \u00b7 UK \u00b7 New Zealand \u00b7 New Caledonia",
+    "fy26": 10949734.0,
+    "fy26_fmt": "R10.9M",
+    "final_target": 13041558.0,
+    "final_target_fmt": "R13.0M",
+    "base_target": 13041558.0,
+    "bmh_added": 0.0,
+    "bmh_breakdown": {},
+    "bmh_alloc": [],
+    "territory_breakdown": {
+      "AUSTRALIA": 8898822,
+      "UK": 4000000,
+      "NEW ZEALAND": 142736
+    },
+    "customers": [
+      {
+        "customer": "TS GLOBAL",
+        "territory": "AUSTRALIA",
+        "fy25": 8253819.0,
+        "fy26": 7439615.0,
+        "fy27_budget": 8898822.0
+      },
+      {
+        "customer": "VIKING GROUP",
+        "territory": "NEW ZEALAND",
+        "fy25": 45920.0,
+        "fy26": 126661.0,
+        "fy27_budget": 142736.0
+      },
+      {
+        "customer": "SOCIETE LE NICKEL (SLN)",
+        "territory": "NEW CALEDONIA",
+        "fy25": 42400.0,
+        "fy26": 273465.0,
+        "fy27_budget": 273465.0
+      },
+      {
+        "customer": "BREC LTD",
+        "territory": "UK",
+        "fy25": 1246937.0,
+        "fy26": 3109993.0,
+        "fy27_budget": 4000000.0
+      }
+    ]
+  },
+  {
+    "id": "IAN",
+    "full": "Ian King",
+    "role": "Africa Sales Manager",
+    "countries": "Ghana",
+    "fy26": 4994505.0,
+    "fy26_fmt": "R5.0M",
+    "final_target": 6941978.0,
+    "final_target_fmt": "R6.9M",
+    "base_target": 6941978.0,
+    "bmh_added": 0.0,
+    "bmh_breakdown": {},
+    "bmh_alloc": [],
+    "territory_breakdown": {
+      "GHANA": 6941978
+    },
+    "customers": [
+      {
+        "customer": "SERVACO PPS (New)",
+        "territory": "GHANA",
+        "fy25": 2772875.39,
+        "fy26": 4994505.47,
+        "fy27_budget": 8500000.0
+      }
+    ]
+  },
+  {
+    "id": "CHRISTO",
+    "full": "Christo Pienaar",
+    "role": "FAE / Account Manager",
+    "countries": "DRC \u00b7 Zambia",
+    "fy26": 26316549.0,
+    "fy26_fmt": "R26.3M",
+    "final_target": 51700000.0,
+    "final_target_fmt": "R51.7M",
+    "base_target": 49200000.0,
+    "bmh_added": 2500000.0,
+    "bmh_breakdown": {
+      "CENTRAL AFRICA (DRC/Zambia)": 2500000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Central Africa BMH (DRC/Zambia)",
+        "amount": 2500000,
+        "products": "Chain/BS/MD/RP",
+        "customers": "KCC, FQM, Mopani, Kiko"
+      }
+    ],
+    "territory_breakdown": {
+      "DRC": 27850000,
+      "ZAMBIA": 21350000
+    },
+    "customers": [
+      {
+        "customer": "CONFORTA SARL",
+        "territory": "DRC",
+        "fy25": 288246.61,
+        "fy26": -39855.94,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "KAMOTO COPPER COMPANY SA - US$",
+        "territory": "DRC",
+        "fy25": 9412004.54,
+        "fy26": 13099856.18,
+        "fy27_budget": 24000000.0
+      },
+      {
+        "customer": "KAMOA",
+        "territory": "DRC",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "KINSANFU",
+        "territory": "DRC",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1300000.0
+      },
+      {
+        "customer": "MMG KINSEVERE",
+        "territory": "DRC",
+        "fy25": 172636.52,
+        "fy26": 74186.41,
+        "fy27_budget": 100000.0
+      },
+      {
+        "customer": "MUTANDA MINING SARL",
+        "territory": "DRC",
+        "fy25": 0.0,
+        "fy26": 2275171.07,
+        "fy27_budget": 2000000.0
+      },
+      {
+        "customer": "ROMUTS RESOURCES DRC /SARL (KICO)",
+        "territory": "DRC",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 200000.0
+      },
+      {
+        "customer": "ROSVIN (PTY) LTD - SOMIKA",
+        "territory": "DRC",
+        "fy25": 609757.0,
+        "fy26": 377944.22,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "EBSA INVESTMENT LIMITED",
+        "territory": "ZAMBIA",
+        "fy25": 229751.09,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "FQM TRIDENT LIMITED",
+        "territory": "ZAMBIA",
+        "fy25": 10445638.73,
+        "fy26": 4774121.0,
+        "fy27_budget": 7500000.0
+      },
+      {
+        "customer": "KANSANSHI MINE PLC (New)",
+        "territory": "ZAMBIA",
+        "fy25": 2045113.56,
+        "fy26": 4831293.53,
+        "fy27_budget": 7500000.0
+      },
+      {
+        "customer": "LAFARGE",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "LUBAMBE COPPER MINE (New)",
+        "territory": "ZAMBIA",
+        "fy25": 330020.49,
+        "fy26": 0.0,
+        "fy27_budget": 500000.0
+      },
+      {
+        "customer": "LUMWANA MINING COMPANY LIMITED (New)",
+        "territory": "ZAMBIA",
+        "fy25": 196441.97,
+        "fy26": 0.0,
+        "fy27_budget": 2500000.0
+      },
+      {
+        "customer": "MABIZA RESOURCES LIMITED",
+        "territory": "ZAMBIA",
+        "fy25": 348898.5,
+        "fy26": -358277.22,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MELROSE LOGISTICS LIMITED",
+        "territory": "ZAMBIA",
+        "fy25": 59154.25,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MOPANI COPPER",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0
+      },
+      {
+        "customer": "MOXICO",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 500000.0
+      },
+      {
+        "customer": "NFCA - ZAMBIA (New)",
+        "territory": "ZAMBIA",
+        "fy25": 319986.16,
+        "fy26": 461000.84,
+        "fy27_budget": 900000.0
+      },
+      {
+        "customer": "REMA TIP TOP ZAMBIA",
+        "territory": "ZAMBIA",
+        "fy25": 52610.94,
+        "fy26": 276467.37,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TCL SUPPLY CHAIN INTERNATIONAL LTD - Lumwana",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 159098.72,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TRADECORP LOGISTICS DMCC",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 385542.88,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "ZAMBIA SUGAR",
+        "territory": "ZAMBIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 200000.0
+      }
+    ]
+  },
+  {
+    "id": "MAULANA",
+    "full": "Maulana Widodo",
+    "role": "FAE / Account Manager",
+    "countries": "Indonesia \u00b7 Malaysia (UMS) \u00b7 Thailand \u00b7 Vietnam",
+    "fy26": 5936943.0,
+    "fy26_fmt": "R5.9M",
+    "final_target": 26712000.0,
+    "final_target_fmt": "R26.7M",
+    "base_target": 25212000.0,
+    "bmh_added": 1500000.0,
+    "bmh_breakdown": {
+      "ASIA (Suprabakti confirmed)": 1500000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Asia BMH (Suprabakti confirmed)",
+        "amount": 1500000,
+        "products": "BS",
+        "customers": "PT Suprabakti Mandiri \u2014 belt scales agreed"
+      }
+    ],
+    "territory_breakdown": {
+      "INDONESIA": 6240000,
+      "MALAYSIA": 15020000,
+      "THAILAND": 3152000,
+      "VIETNAM": 800000
+    },
+    "customers": [
+      {
+        "customer": "PT SUPRABAKTI MANDIRI (New)",
+        "territory": "INDONESIA",
+        "fy25": 0.0,
+        "fy26": 4081041.16,
+        "fy27_budget": 6240000.0
+      },
+      {
+        "customer": "UMS CORPORATION SDN BHD",
+        "territory": "MALAYSIA",
+        "fy25": 115670.0,
+        "fy26": 136456.0,
+        "fy27_budget": 0.0,
+        "note": "Malaysia territory target R15,020,000 \u2014 other partners TBC"
+      },
+      {
+        "customer": "CNS ENGINEERING SERVICE COMPANY LIMITED.",
+        "territory": "THAILAND",
+        "fy25": 0.0,
+        "fy26": 1211633.35,
+        "fy27_budget": 1900000.0
+      },
+      {
+        "customer": "FOCUS ENGINEERING COMPANY",
+        "territory": "THAILAND",
+        "fy25": 0.0,
+        "fy26": 78826.45,
+        "fy27_budget": 552000.0
+      },
+      {
+        "customer": "VICHIT 2018 COMPANY LIMITED",
+        "territory": "THAILAND",
+        "fy25": 0.0,
+        "fy26": 194212.41,
+        "fy27_budget": 700000.0
+      },
+      {
+        "customer": "CONVEY TECHNOLOGY COMPANY LIMITED",
+        "territory": "VIETNAM",
+        "fy25": 0.0,
+        "fy26": 186113.85,
+        "fy27_budget": 500000.0
+      },
+      {
+        "customer": "FOCUS ENGINEERING COMPANY",
+        "territory": "VIETNAM",
+        "fy25": 0.0,
+        "fy26": -449.44,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "RBER INDUSTRIAL & TRADING CORP",
+        "territory": "VIETNAM",
+        "fy25": 0.0,
+        "fy26": 49109.49,
+        "fy27_budget": 300000.0
+      }
+    ]
+  },
+  {
+    "id": "ROLAND",
+    "full": "Roland Aka",
+    "role": "FAE / Account Manager",
+    "countries": "Mali \u00b7 Cote d'Ivoire \u00b7 Mauritania \u00b7 Senegal \u00b7 Morocco",
+    "fy26": 5151857.0,
+    "fy26_fmt": "R5.2M",
+    "final_target": 21367232.0,
+    "final_target_fmt": "R21.4M",
+    "base_target": 20617232.0,
+    "bmh_added": 750000.0,
+    "bmh_breakdown": {
+      "WEST AFRICA": 750000
+    },
+    "bmh_alloc": [
+      {
+        "label": "West Africa BMH",
+        "amount": 750000,
+        "products": "Chain/BS/RP",
+        "customers": "Snim, Ghana Manganese, Lilou"
+      }
+    ],
+    "territory_breakdown": {
+      "MALI": 6759627,
+      "COTE D'IVOIRE": 4403948,
+      "MAURITANIA": 5081157,
+      "SENEGAL": 709500,
+      "MOROCCO": 3663000
+    },
+    "customers": [
+      {
+        "customer": "AFRILOG SA - LOULO GOUNKOTO",
+        "territory": "MALI",
+        "fy25": 7629215.6,
+        "fy26": 150624.0,
+        "fy27_budget": 5205750.0
+      },
+      {
+        "customer": "SOMISY",
+        "territory": "MALI",
+        "fy25": 1443630.3,
+        "fy26": 781757.55,
+        "fy27_budget": 2310000.0
+      },
+      {
+        "customer": "AGBAOU GOLD OPERATIONS SA",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 603801.01,
+        "fy26": 1100204.6,
+        "fy27_budget": 352500.0
+      },
+      {
+        "customer": "BONIKRO GOLD MINE SA",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 0.0,
+        "fy26": 1904151.98,
+        "fy27_budget": 352500.0
+      },
+      {
+        "customer": "PERSEUS MINING",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 495000.0
+      },
+      {
+        "customer": "ENDEAVOUR MINING",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1650000.0
+      },
+      {
+        "customer": "ROXGOLD (SEGUELA)",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 825000.0
+      },
+      {
+        "customer": "BARRICK (TONGON)",
+        "territory": "COTE D'IVOIRE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 825000.0
+      },
+      {
+        "customer": "INTERFLEX BAROKA (Pty) Ltd",
+        "territory": "MAURITANIA",
+        "fy25": 259821.8,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "SNIM (Soci\u00e9t\u00e9 Nationale Industrielle et Mini\u00e8re)",
+        "territory": "MAURITANIA",
+        "fy25": 442243.62,
+        "fy26": 1080751.23,
+        "fy27_budget": 9141000.0
+      },
+      {
+        "customer": "BOTO S.A.",
+        "territory": "SENEGAL",
+        "fy25": 0.0,
+        "fy26": 134368.11,
+        "fy27_budget": 74250.0
+      },
+      {
+        "customer": "ENDEAVOUR MINING - SABODALA MASSAWA",
+        "territory": "SENEGAL",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 404250.0
+      },
+      {
+        "customer": "GRAND COTE OPERATIONS - ERAMET",
+        "territory": "SENEGAL",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 148500.0
+      },
+      {
+        "customer": "TAIBA PHOSPHATES/ICS",
+        "territory": "SENEGAL",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 82500.0
+      },
+      {
+        "customer": "Morocco \u2014 New Business (breakdown required)",
+        "territory": "MOROCCO",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 3663000.0,
+        "note": "No existing customers \u2014 Roland to break into specific customers"
+      }
+    ]
+  },
+  {
+    "id": "FREDERIC",
+    "full": "Frederic Bikoi",
+    "role": "FAE / Account Manager",
+    "countries": "Burkina Faso \u00b7 Guinea \u00b7 Sierra Leone \u00b7 Nigeria",
+    "fy26": 6519682.0,
+    "fy26_fmt": "R6.5M",
+    "final_target": 22098607.0,
+    "final_target_fmt": "R22.1M",
+    "base_target": 21348607.0,
+    "bmh_added": 750000.0,
+    "bmh_breakdown": {
+      "WEST AFRICA": 750000
+    },
+    "bmh_alloc": [
+      {
+        "label": "West Africa BMH",
+        "amount": 750000,
+        "products": "Chain/BS/RP",
+        "customers": "Snim, Ghana Manganese, Lilou"
+      }
+    ],
+    "territory_breakdown": {
+      "BURKINA FASO": 6532859,
+      "GUINEA": 3670585,
+      "SIERRA LEONE": 2645163,
+      "NIGERIA": 8500000
+    },
+    "customers": [
+      {
+        "customer": "AFRIC EQUIPMENT ET SERVICES",
+        "territory": "BURKINA FASO",
+        "fy25": 810833.48,
+        "fy26": 545173.34,
+        "fy27_budget": 300000.0
+      },
+      {
+        "customer": "BRENTWOOD ENGINEERING",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 43507.47,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "ENTERPRISE COMPAORE HALIDOU ET FILS",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 871066.62,
+        "fy27_budget": 500000.0
+      },
+      {
+        "customer": "HOUNDE GOLD OPERATION SA",
+        "territory": "BURKINA FASO",
+        "fy25": 18497.97,
+        "fy26": 868753.72,
+        "fy27_budget": 1100000.0
+      },
+      {
+        "customer": "LOUDA INDUSTRY",
+        "territory": "BURKINA FASO",
+        "fy25": 3895.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MG ODG SARL",
+        "territory": "BURKINA FASO",
+        "fy25": 91964.69,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "SHANGAI ELATE IMPORT AND EXPORT CO",
+        "territory": "BURKINA FASO",
+        "fy25": 1793717.38,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "SOCIETE DE DISTRIBUTION NEXT & FIRST",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 9170.19,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "STORM PROCUREMENT",
+        "territory": "BURKINA FASO",
+        "fy25": 11875.0,
+        "fy26": 659405.25,
+        "fy27_budget": 700000.0
+      },
+      {
+        "customer": "SOLEIL MINE BMC",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1000000.0
+      },
+      {
+        "customer": "EGF SA",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0
+      },
+      {
+        "customer": "ENERMINE",
+        "territory": "BURKINA FASO",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0
+      },
+      {
+        "customer": "KOUROUSSA GOLD MINE",
+        "territory": "GUINEA",
+        "fy25": 1700376.15,
+        "fy26": 2291669.06,
+        "fy27_budget": 1200000.0
+      },
+      {
+        "customer": "LAFARGE HOLCIM GUINEE",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": 224310.9,
+        "fy27_budget": 800000.0
+      },
+      {
+        "customer": "ROCK TREE LOGISTICS (PTY) LTD",
+        "territory": "GUINEA",
+        "fy25": 327717.07,
+        "fy26": 299455.81,
+        "fy27_budget": 200000.0
+      },
+      {
+        "customer": "SOCIETE MINI\u00c8RE DE DINGUIRAYE (SMD) S.A.",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": -1208.84,
+        "fy27_budget": 75000.0
+      },
+      {
+        "customer": "VIDERI ENTERPRISES",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 100000.0
+      },
+      {
+        "customer": "SAG ANGLOGOLD SIGUIRI",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1125000.0
+      },
+      {
+        "customer": "GAC",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "CBG",
+        "territory": "GUINEA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "BASETEK LIMITED",
+        "territory": "SIERRA LEONE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 300000.0
+      },
+      {
+        "customer": "SIERRA RUTILE LIMITED",
+        "territory": "SIERRA LEONE",
+        "fy25": 875854.0,
+        "fy26": 446612.12,
+        "fy27_budget": 1200000.0
+      },
+      {
+        "customer": "MARAMPA MINE",
+        "territory": "SIERRA LEONE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 650000.0
+      },
+      {
+        "customer": "SIERRA MINERAL HOLDING",
+        "territory": "SIERRA LEONE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 550000.0
+      },
+      {
+        "customer": "KOIDU",
+        "territory": "SIERRA LEONE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 500000.0
+      },
+      {
+        "customer": "FG GOLD-BOAMAHUN",
+        "territory": "SIERRA LEONE",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 100000.0
+      },
+      {
+        "customer": "CaTS",
+        "territory": "NIGERIA",
+        "fy25": 0.0,
+        "fy26": 261766.0,
+        "fy27_budget": 8250000.0
+      }
+    ]
+  },
+  {
+    "id": "BK",
+    "full": "BK (Boikanyo Mataboge)",
+    "role": "FAE / Account Manager",
+    "countries": "Botswana \u00b7 Zimbabwe",
+    "fy26": 4169703.0,
+    "fy26_fmt": "R4.2M",
+    "final_target": 10061759.0,
+    "final_target_fmt": "R10.1M",
+    "base_target": 8061759.0,
+    "bmh_added": 2000000.0,
+    "bmh_breakdown": {
+      "BOTSWANA/ZIMBABWE": 2000000
+    },
+    "bmh_alloc": [
+      {
+        "label": "Botswana/Zimbabwe BMH",
+        "amount": 2000000,
+        "products": "Chain/BS/MD",
+        "customers": "Sandfire, Koimachau, Orapa, Jwaneng"
+      }
+    ],
+    "territory_breakdown": {
+      "BOTSWANA": 5214917,
+      "ZIMBABWE": 2846842
+    },
+    "customers": [
+      {
+        "customer": "APACHE ROOF TILES",
+        "territory": "BOTSWANA",
+        "fy25": 18387.0,
+        "fy26": 59529.89,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "BOTSWANA ASH (PTY)LTD",
+        "territory": "BOTSWANA",
+        "fy25": 928861.0,
+        "fy26": -79455.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "DEBSWANA DIAMOND COMPANY (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": -9981.12,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "DEBSWANA DIAMOND COMPANY - JWANENG",
+        "territory": "BOTSWANA",
+        "fy25": 3291368.9,
+        "fy26": 146600.0,
+        "fy27_budget": 1500000.0
+      },
+      {
+        "customer": "DEBSWANA DIAMOND COMPANY PTY LTD- ORAPA",
+        "territory": "BOTSWANA",
+        "fy25": 1801398.72,
+        "fy26": 192770.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "HORIZONS INVESTMENTS",
+        "territory": "BOTSWANA",
+        "fy25": 135786.0,
+        "fy26": 628597.2,
+        "fy27_budget": 3000000.0
+      },
+      {
+        "customer": "JRK INVESTMENTS (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 8832.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "KENLEN SOLUTION ENGINEERING",
+        "territory": "BOTSWANA",
+        "fy25": -162390.9,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MAXI POSSIBILITIES INVESTMENTS (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 113060.0,
+        "fy26": 36043.2,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MECHANO TECHNIX",
+        "territory": "BOTSWANA",
+        "fy25": 596556.9,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "MET CHECK (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 641742.3,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "N.A.J GROUP (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 181066.5,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "NASHTECH HOLDINGS (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 503896.26,
+        "fy26": 1153926.09,
+        "fy27_budget": 3000000.0
+      },
+      {
+        "customer": "SAFETYPRO (PTY) LTD",
+        "territory": "BOTSWANA",
+        "fy25": 18229.95,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "WOODMEAD INVESTMENTS",
+        "territory": "BOTSWANA",
+        "fy25": 225987.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "BHT PROCUREMENT",
+        "territory": "ZIMBABWE",
+        "fy25": 169724.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "LATERAL LOGISTICS (PTY) LTD",
+        "territory": "ZIMBABWE",
+        "fy25": 0.0,
+        "fy26": 50400.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "ORAC SYSTEMS",
+        "territory": "ZIMBABWE",
+        "fy25": 92384.0,
+        "fy26": 431486.83,
+        "fy27_budget": 1000000.0
+      },
+      {
+        "customer": "RMC TECHNOLOGY SYSTEMS (PTY) LTD",
+        "territory": "ZIMBABWE",
+        "fy25": 23771.0,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "THE HYDRAULIC CENTRE",
+        "territory": "ZIMBABWE",
+        "fy25": 6523.26,
+        "fy26": 87520.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "UNIFLEX PUMP & RUBBER",
+        "territory": "ZIMBABWE",
+        "fy25": 0.0,
+        "fy26": 49745.72,
+        "fy27_budget": 1500000.0
+      },
+      {
+        "customer": "UNKI MINES (UNK001(C)) (New)",
+        "territory": "ZIMBABWE",
+        "fy25": 1192265.86,
+        "fy26": 1412539.35,
+        "fy27_budget": 1500000.0
+      }
+    ]
+  },
+  {
+    "id": "LILLIAN",
+    "full": "Lillian Mosha",
+    "role": "FAE / Account Manager",
+    "countries": "Tanzania \u00b7 Kenya",
+    "fy26": 10278670.0,
+    "fy26_fmt": "R10.3M",
+    "final_target": 14150000.0,
+    "final_target_fmt": "R14.2M",
+    "base_target": 12400000.0,
+    "bmh_added": 1750000.0,
+    "bmh_breakdown": {
+      "EAST AFRICA": 1750000
+    },
+    "bmh_alloc": [
+      {
+        "label": "East Africa BMH",
+        "amount": 1750000,
+        "products": "BS/MD",
+        "customers": "Geita, North Mara, Shanta Singida, Shanta Mbeya"
+      }
+    ],
+    "territory_breakdown": {
+      "TANZANIA": 11500000,
+      "KENYA": 900000
+    },
+    "customers": [
+      {
+        "customer": "ANGLOGOLD ASHANTI LTD (AFRICA) - Geita",
+        "territory": "TANZANIA",
+        "fy25": 1789685.57,
+        "fy26": 816696.91,
+        "fy27_budget": 1100000.0
+      },
+      {
+        "customer": "ARGENTUM INTERNATIONAL LTD",
+        "territory": "TANZANIA",
+        "fy25": 0.0,
+        "fy26": 544214.32,
+        "fy27_budget": 650000.0
+      },
+      {
+        "customer": "BUCKREEF GOLD COMPANY",
+        "territory": "TANZANIA",
+        "fy25": 643150.8,
+        "fy26": 781548.79,
+        "fy27_budget": 800000.0
+      },
+      {
+        "customer": "NORTH MARA MINE TANZANIA (New)",
+        "territory": "TANZANIA",
+        "fy25": 0.0,
+        "fy26": 111221.11,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "OGC LIMITED",
+        "territory": "TANZANIA",
+        "fy25": 399837.4,
+        "fy26": 0.0,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "PETRA DIAMOND MINE",
+        "territory": "TANZANIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 150000.0
+      },
+      {
+        "customer": "SHANTA MINING COMPANY LIMITED",
+        "territory": "TANZANIA",
+        "fy25": 1671434.8,
+        "fy26": 1730364.7,
+        "fy27_budget": 1000000.0
+      },
+      {
+        "customer": "TANZANIA PORTLAND CEMENT COMPANY (New)",
+        "territory": "TANZANIA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 250000.0
+      },
+      {
+        "customer": "TCL SUPPLY CHAIN INTERNATIONAL LTD - North Mara",
+        "territory": "TANZANIA",
+        "fy25": 1709293.49,
+        "fy26": 372736.36,
+        "fy27_budget": 300000.0
+      },
+      {
+        "customer": "TRANSEC LIMITED",
+        "territory": "TANZANIA",
+        "fy25": 1540645.51,
+        "fy26": 5048312.34,
+        "fy27_budget": 7000000.0
+      },
+      {
+        "customer": "MAGADI SODA",
+        "territory": "KENYA",
+        "fy25": 0.0,
+        "fy26": 873575.57,
+        "fy27_budget": 0.0
+      }
+    ]
+  },
+  {
+    "id": "TINUS",
+    "full": "Tinus Ludik",
+    "role": "BMH Product Head",
+    "countries": "Company-wide BMH Pool \u00b7 Greece (Titan Cement)",
+    "fy26": 329307.0,
+    "fy26_fmt": "R329K",
+    "final_target": 58262238.0,
+    "final_target_fmt": "R58.3M",
+    "base_target": 40000000.0,
+    "bmh_added": 18262238.0,
+    "bmh_breakdown": {
+      "PROJECT HOUSES": 5000000,
+      "BLUE BIRDS": 10000000,
+      "SERVICE": 2000000,
+      "INTERNATIONAL": 900000,
+      "GREECE (Titan Cement)": 362238
+    },
+    "bmh_alloc": [],
+    "territory_breakdown": {
+      "BMH POOL": 40000000
+    },
+    "customers": [
+      {
+        "customer": "TITAN CEMENT COMPANY S.A.",
+        "territory": "GREECE",
+        "fy25": 0.0,
+        "fy26": 329307.0,
+        "fy27_budget": 362238.0
+      },
+      {
+        "customer": "BMH \u2014 North West / Rustenburg (Douw)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 800000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Central SA (Jaco)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2500000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Northern Cape / Kuruman (Theo)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Namibia (Theo \u2014 Ecotech confirmed)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Middelburg / Mpumalanga (Ephraim)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Lydenburg (Cassie / Gerhard)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 3000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 KZN / Richards Bay (Grant)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 DRC / Zambia / Central Africa (Christo)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2500000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Asia / Suprabakti Indonesia (Maulana)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1500000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 West Africa / Roland",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 750000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 West Africa / Frederic",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 750000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Botswana / Zimbabwe (BK)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 East Africa / Tanzania & Kenya (Lillian)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1750000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Europe (former Jakub channel)",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1150000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 International / Other",
+        "territory": "BMH BY TERRITORY",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 900000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Project Houses (Pipeline)",
+        "territory": "BMH POOL ITEMS",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 5000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Blue Birds (Unexpected New Business)",
+        "territory": "BMH POOL ITEMS",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 10000000.0,
+        "bmh_terr": true
+      },
+      {
+        "customer": "BMH \u2014 Service Revenue",
+        "territory": "BMH POOL ITEMS",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2000000.0,
+        "bmh_terr": true
+      }
+    ]
+  },
+  {
+    "id": "PETER",
+    "full": "Peter Zhu",
+    "role": "FAE / Account Manager",
+    "countries": "China",
+    "fy26": 1243665.0,
+    "fy26_fmt": "R1.2M",
+    "final_target": 9826672.0,
+    "final_target_fmt": "R9.8M",
+    "base_target": 9826672.0,
+    "bmh_added": 0.0,
+    "bmh_breakdown": {},
+    "bmh_alloc": [],
+    "territory_breakdown": {
+      "CHINA": 9826672.129999999
+    },
+    "customers": [
+      {
+        "customer": "Huayang Coal",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 3915553.0
+      },
+      {
+        "customer": "Unknown / New Prospects",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 2326840.0
+      },
+      {
+        "customer": "Northwest Energy Chemical",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1288268.0
+      },
+      {
+        "customer": "Datang Power",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 1190484.0
+      },
+      {
+        "customer": "Jining Energy",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 596923.0
+      },
+      {
+        "customer": "Yingkou / QHD Port",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 332199.0
+      },
+      {
+        "customer": "Rizhao Port",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 0.0,
+        "fy27_budget": 176404.0
+      },
+      {
+        "customer": "MUDANJIANG CHUANQUE TECHNOLOGY CO., LTD",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 168991.03,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "SHANGHAI JOHNSON POWER TECHNOLOGY CO. LTD",
+        "territory": "CHINA",
+        "fy25": 14216848.23,
+        "fy26": 1036965.95,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "VASCO GLOBAL LIMITED (H.K)",
+        "territory": "CHINA",
+        "fy25": 0.0,
+        "fy26": 37707.59,
+        "fy27_budget": 0.0
+      }
+    ]
+  },
+  {
+    "id": "DAVID",
+    "full": "David (Sales Director)",
+    "role": "Sales Director",
+    "countries": "Europe (Cannon Belts) \u00b7 India (Tega) \u00b7 Egypt \u00b7 North America",
+    "fy26": 103198943.0,
+    "fy26_fmt": "R103.2M",
+    "final_target": 0.0,
+    "final_target_fmt": "R0",
+    "base_target": 0.0,
+    "bmh_added": 0.0,
+    "bmh_breakdown": {},
+    "bmh_alloc": [],
+    "territory_breakdown": {},
+    "customers": [
+      {
+        "customer": "CANNON BELTS BV",
+        "territory": "EUROPE",
+        "fy25": 3487688.91,
+        "fy26": 8674474.43,
+        "fy27_budget": 20000000.0
+      },
+      {
+        "customer": "TEGA INDUSTRIES AFRICA (PTY) LTD",
+        "territory": "INDIA (Tega)",
+        "fy25": 0.0,
+        "fy26": 6559069.28,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TEGA INDUSTRIES LTD LIMITED",
+        "territory": "INDIA (Tega)",
+        "fy25": 0.0,
+        "fy26": 481113.46,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "TEGA INDUSTRIES LTD LIMITED 3",
+        "territory": "INDIA (Tega)",
+        "fy25": 2101387.0,
+        "fy26": 1231676.9,
+        "fy27_budget": 0.0
+      },
+      {
+        "customer": "CENTAMIN - SUKARI GOLD MINES",
+        "territory": "EGYPT",
+        "fy25": 0.0,
+        "fy26": 91758.55,
+        "fy27_budget": 1100000.0
+      },
+      {
+        "customer": "UNIVISION",
+        "territory": "EGYPT",
+        "fy25": 0.0,
+        "fy26": 10808.21,
+        "fy27_budget": 1100000.0
+      },
+      {
+        "customer": "NORTH AMERICA (ASGCO Group)",
+        "territory": "NORTH AMERICA",
+        "fy25": 102527426.0,
+        "fy26": 86150042.0,
+        "fy27_budget": 90000000.0
+      }
+    ]
+  }
+];
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNbCpHZz96XX8SMBYOLS0-alezckxbCejoKtye76EZKF8LbBHehFvRRIjQTqCpJl-5/exec";
+var DEV_THRESH = 0.30;
+var newIdx = 1000;
+
+/* Helpers */
+function fRm(v){v=parseFloat(v)||0;if(Math.abs(v)>=1e6)return'R'+(v/1e6).toFixed(1)+'M';if(Math.abs(v)>=1e3)return'R'+(v/1000).toFixed(0)+'K';return'R'+v.toFixed(0);}
+function fR(v){return'R '+Math.round(parseFloat(v)||0).toLocaleString('en-ZA');}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function mkInp(name,type,ph,cls){var e=type==='textarea'?document.createElement('textarea'):document.createElement('input');if(type!=='textarea')e.type=type;e.name=name;if(ph)e.placeholder=ph;if(cls)e.className=cls;e.addEventListener('input',updateProg);return e;}
+function mkRadio(name,val){var e=document.createElement('input');e.type='radio';e.name=name;e.value=val;e.addEventListener('change',updateProg);return e;}
+function mkChk(name,val){var e=document.createElement('input');e.type='checkbox';e.name=name;e.value=val;e.addEventListener('change',updateProg);return e;}
+function mkSel(name,opts){var e=document.createElement('select');e.name=name;opts.forEach(function(o){var op=mk('option','',o);op.value=o;e.appendChild(op);});e.addEventListener('change',updateProg);return e;}
+
+/* Routing */
+var params=new URLSearchParams(window.location.search);
+var repId=(params.get('rep')||'').toUpperCase();
+var REP=null;
+for(var i=0;i<REPS.length;i++){if(REPS[i].id===repId){REP=REPS[i];break;}}
+
+if(REP){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('survey').style.display='block';
+  renderSurvey(REP);
+} else {
+  var grid=document.getElementById('pills');
+  REPS.forEach(function(r){
+    var a=mk('a','pill',r.full);
+    a.href='?rep='+r.id;
+    grid.appendChild(a);
+  });
+}
+
+/* Render survey */
+function renderSurvey(r){
+  document.getElementById('trep').textContent=r.full;
+  document.title='FY2027 Survey - '+r.full;
+  window._rep=r;
+  var wrap=document.getElementById('swrap');
+  wrap.innerHTML='';
+  wrap.appendChild(buildHero(r));
+  wrap.appendChild(buildSecA(r));
+  wrap.appendChild(buildSecB(r));
+  wrap.appendChild(buildSecC(r));
+  wrap.appendChild(buildSubmit(r));
+  updateProg();
+}
+
+function buildHero(r){
+  var hero=mk('div','hero');
+  hero.appendChild(mk('div','eyebrow','FY2027 Revenue Forecast Survey'));
+  hero.appendChild(mk('div','hero-name',r.full));
+  hero.appendChild(mk('div','hero-role',r.role+' - '+r.countries));
+  var sg=mk('div','stats-grid');
+  var g=r.fy26>0?((r.final_target/r.fy26-1)*100).toFixed(1)+'%':'N/A';
+  var stats=[
+    [' Accounts',String(r.customers.length),'All territories combined',''],
+    ['FY2026 Actual',fRm(r.fy26),'Mar 2025 - Feb 2026',''],
+    ['FY2027 Target',fRm(r.final_target),r.bmh_added>0?'Incl. BMH '+fRm(r.bmh_added):'Base target','gold'],
+    ['Required Growth',g!=='N/A'?(parseFloat(g)>0?'+':'')+g:'N/A','vs FY2026 actual','grn']
+  ];
+  stats.forEach(function(s){
+    var d=mk('div','stat'+(s[3]?' '+s[3]:''));
+    d.appendChild(mk('div','lbl',s[0]));d.appendChild(mk('div','val',s[1]));d.appendChild(mk('div','sub',s[2]));sg.appendChild(d);
+  });
+  hero.appendChild(sg);
+  if(r.territory_breakdown&&Object.keys(r.territory_breakdown).length){
+    var tg=mk('div','terr-tags');
+    Object.entries(r.territory_breakdown).forEach(function(e){var t=mk('span','terr-tag');t.innerHTML=e[0]+' <b>'+fRm(e[1])+'</b>';tg.appendChild(t);});
+    hero.appendChild(tg);
+  }
+  if(r.bmh_added>0){
+    var bn=mk('div','bmh-hero');
+    bn.innerHTML='<b>BMH target included:</b> '+fRm(r.bmh_added)+' added by Tinus. Review and confirm your BMH targets in Section B below.';
+    hero.appendChild(bn);
+  }
+  return hero;
+}
+
+function buildSecA(r){
+  var sec=mk('div','section');
+  var hdr=mk('div','sec-hdr');hdr.appendChild(mk('div','sec-tag','Section A'));hdr.appendChild(mk('h2','','Territory-Level Questions'));sec.appendChild(hdr);
+  sec.appendChild(mk('div','sec-desc','These 7 questions cover your territory outlook, product mix, pricing sensitivity, pipeline and competitive landscape.'));
+  var Qs=[
+    {n:'Q1',txt:'Territory Sentiment - Looking at your territory overall for FY2027, compared to FY2026 ('+fRm(r.fy26)+'), how do you expect overall activity levels to change?',type:'radio',opts:['Much busier (+15% or more)','Somewhat busier (+5-15%)','About the same (-5% to +5%)','Somewhat quieter (-5% to -15%)','Much quieter (-15% or worse)']},
+    {n:'Q2',txt:'Submitted Figure Agreement - David submitted '+fRm(r.final_target)+' as your FY2027 target'+(r.bmh_added>0?' (includes '+fRm(r.bmh_added)+' BMH from Tinus)':'')+'. How do you feel about this number?',type:'radio',opts:["Too aggressive - I'll struggle to reach this",'Slightly high but achievable with effort','About right - fair target','Conservative - I expect to exceed this','Way too low - I see significantly more opportunity']},
+    {n:'Q3',txt:'Product Mix Shift - Do you expect a significant shift in your product mix for FY2027?',type:'rtext',opts:['Major shift expected (explain below)','Some shift expected (explain below)','Roughly the same mix as FY2026','Not sure']},
+    {n:'Q4',txt:'Price Increase Impact - If Tru-Trac implements a price increase for FY2027, what impact do you expect on your territory volume?',type:'radio',opts:['No impact - customers accept price increases','Minor impact - may lose 1-5% volume','Moderate impact - could lose 5-15% volume','Severe impact - will lose >15% volume or key accounts','Depends on the percentage (explain below)']},
+    {n:'Q5',txt:"Pipeline & Projects - Do you have any specific large projects, tenders, or new installations expected in FY2027 that are not captured in the historical run-rate?",type:'ta',ph:'Project name, customer, estimated value, expected quarter...'},
+    {n:'Q6',txt:'Competitive Threats - Are any competitors gaining ground in your territory? Which accounts and products are most at risk?',type:'ta',ph:'Name competitors, affected accounts, and products under threat...'},
+    {n:'Q7',txt:'Open Comments - Anything else the budgeting team should know about your territory outlook for FY2027?',type:'ta',ph:'Context, risks, opportunities, concerns...'},
+  ];
+  Qs.forEach(function(q){sec.appendChild(buildQ(q));});
+  return sec;
+}
+
+function buildQ(q){
+  var card=mk('div','qcard');
+  card.appendChild(mk('div','qnum',q.n));
+  card.appendChild(mk('div','qtext',q.txt));
+  if(q.type!=='ta')card.appendChild(mk('div','qtype','Type: '+(q.type.indexOf('radio')>=0||q.type==='rtext'?'Single select':'Open text')));
+  if(q.type==='radio'||q.type==='rtext'){
+    var opts=mk('div','opts');
+    q.opts.forEach(function(o){var lbl=mk('label','opt');lbl.appendChild(mkRadio(q.n,o));lbl.appendChild(mk('span','',o));opts.appendChild(lbl);});
+    card.appendChild(opts);
+    if(q.type==='rtext'){var ta=mkInp(q.n+'_dt','textarea','If applicable, explain here...');ta.style.marginTop='8px';card.appendChild(ta);}
+  } else {
+    card.appendChild(mkInp(q.n,'textarea',q.ph||''));
+  }
+  if(q.why){var w=mk('div','why');w.innerHTML='<b>Why we ask:</b> '+q.why;card.appendChild(w);}
+  return card;
+}
+
+function buildSecB(r){
+  var sec=mk('div','section');
+  var hdr=mk('div','sec-hdr');hdr.appendChild(mk('div','sec-tag','Section B'));hdr.appendChild(mk('h2','','Customer Forecast & BMH Targets'));sec.appendChild(hdr);
+  sec.appendChild(mk('div','sec-desc','Review each customer below. FY2027 estimates are pre-populated from the budget file. Edit any figure directly. A change of more than 30% flags the row and makes commentary MANDATORY. Use the Add New Account button at the bottom of each territory group to add customers not yet in the system.'));
+
+  /* Running totals */
+  var summary=mk('div','cft-summary');
+  var st=mk('div','cft-stat tgt');st.innerHTML='<div class="lbl">FY27 Territory Target</div><div class="val">'+fRm(r.final_target)+'</div>';
+  var sf=mk('div','cft-stat fc');sf.innerHTML='<div class="lbl">Your Submitted Forecast</div><div class="val" id="st-fc">-</div>';
+  var sg=mk('div','cft-stat gap');sg.innerHTML='<div class="lbl">Gap to Target</div><div class="val" id="st-gap">-</div>';
+  summary.appendChild(st);summary.appendChild(sf);summary.appendChild(sg);sec.appendChild(summary);
+
+  /* Group customers by territory */
+  var byTerr={};var terrOrder=[];
+  (r.customers||[]).forEach(function(c){
+    var t=c.territory||'Other';
+    if(!byTerr[t]){byTerr[t]=[];terrOrder.push(t);}
+    byTerr[t].push(c);
+  });
+
+  var wrap=mk('div','cft-wrap');
+  var tbl=mk('table','cft');
+  var thead=mk('thead');var hrow=mk('tr');
+  ['Customer','FY25 Actual','FY26 Actual','FY27 Estimate','Your Forecast','Delta %','Commentary'].forEach(function(h,i){
+    var th=mk('th',i>0&&i<5?'r':'',h);hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);tbl.appendChild(thead);
+  var tbody=mk('tbody');tbl.appendChild(tbody);wrap.appendChild(tbl);sec.appendChild(wrap);
+
+  var custIdx=0;
+  terrOrder.forEach(function(terr){
+    var custs=byTerr[terr];
+    var isCh=terr.indexOf('BSS')>=0||terr.indexOf('BMG')>=0||terr.indexOf('CHANNEL')>=0;
+    var isBH=terr.indexOf('BMH')>=0;
+
+    /* Territory header row */
+    var thRow=mk('tr',isCh?'ch-row':isBH?'bh-row':'th-row');
+    var thTd=mk('td','');thTd.colSpan=7;
+    var tot=custs.reduce(function(s,c){return s+(c.fy27_budget||0);},0);
+    thTd.textContent=terr+(tot>0?' - FY27: '+fRm(tot):'');
+    if(isCh){var n=mk('span','');n.style.cssText='font-size:.63rem;font-weight:400;margin-left:8px;opacity:.8';n.textContent=' | BSS & BMG channel across all SA branches';thTd.appendChild(n);}
+    if(isBH){var n2=mk('span','');n2.style.cssText='font-size:.63rem;font-weight:400;margin-left:8px;opacity:.8';n2.textContent=' | Territory allocations from Tinus - compare against individual rep submissions';thTd.appendChild(n2);}
+    thRow.appendChild(thTd);tbody.appendChild(thRow);
+
+    /* Customer rows */
+    custs.forEach(function(c){
+      var isDorm=c.fy26===0&&c.fy25===0&&!(c.fy27_budget>0);
+      var rowCls=(isCh?'data-ch ':isBH?'data-bh ':'')+(isDorm?'dormant':'');
+      var row=mk('tr',rowCls.trim());
+      var budget=c.fy27_budget||0;
+      var idx=custIdx++;
+
+      var ntd=mk('td','');
+      ntd.appendChild(mk('div','cname',c.customer));
+      if(c.note)ntd.appendChild(mk('div','cnote',c.note));
+      row.appendChild(ntd);
+      row.appendChild(mk('td','num',c.fy25>0?fR(c.fy25):'-'));
+      row.appendChild(mk('td','num',c.fy26>0?fR(c.fy26):'-'));
+      row.appendChild(mk('td','num',budget>0?fR(budget):'-'));
+
+      var ftd=mk('td','');
+      var fi=document.createElement('input');fi.type='number';fi.name='cfc'+idx;fi.className='fc-inp';
+      fi.value=budget>0?Math.round(budget):'';fi.placeholder='0';fi.dataset.est=budget;fi.dataset.idx=idx;
+      ftd.appendChild(fi);row.appendChild(ftd);
+
+      var dtd=mk('td','num');dtd.id='delta'+idx;row.appendChild(dtd);
+
+      var ctd=mk('td','');
+      var ta=document.createElement('textarea');ta.name='cmt'+idx;ta.placeholder='Commentary...';ta.className='cc-ta';
+      var rn=mk('div','rn','Commentary required - deviation >30%');
+      ctd.appendChild(ta);ctd.appendChild(rn);row.appendChild(ctd);
+      tbody.appendChild(row);
+
+      fi.addEventListener('input',function(){checkDev(idx,fi,ta,rn,budget);updateTotals(r);updateProg();});
+      ta.addEventListener('input',function(){checkDev(idx,fi,ta,rn,budget);updateProg();});
+    });
+
+    /* Add account button row */
+    var addRow=mk('tr','');
+    var addTd=mk('td','');addTd.colSpan=7;addTd.style.padding='6px 9px';
+    var btn=document.createElement('button');btn.type='button';btn.className='add-btn';
+    btn.textContent='+ Add New Account in '+terr;
+    (function(tbody2,addRow2,terr2,r2){
+      btn.onclick=function(){addNewRow(tbody2,addRow2,terr2,r2);};
+    })(tbody,addRow,terr,r);
+    addTd.appendChild(btn);addRow.appendChild(addTd);tbody.appendChild(addRow);
+  });
+
+  /* Total row */
+  var tot=mk('tr','tot-row');
+  tot.appendChild(mk('td','','TOTAL'));
+  tot.appendChild(mk('td','num',''));tot.appendChild(mk('td','num',''));
+  tot.appendChild(mk('td','num',fR(r.customers.reduce(function(s,c){return s+(c.fy27_budget||0);},0))));
+  var ftd2=mk('td','num');ftd2.id='total-fc';tot.appendChild(ftd2);
+  tot.appendChild(mk('td',''));tot.appendChild(mk('td',''));
+  tbody.appendChild(tot);
+
+  /* BMH allocations */
+  if(r.bmh_alloc&&r.bmh_alloc.length>0){
+    var bt=mk('div','');bt.style.cssText='font-size:.78rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px';
+    bt.textContent='BMH Territory Targets (from Tinus - please review and confirm)';sec.appendChild(bt);
+    r.bmh_alloc.forEach(function(b,i){
+      var card=mk('div','bmh-card');
+      card.appendChild(mk('div','bmh-title',b.label));
+      var row=mk('div','bmh-row');
+      var info=mk('div','');
+      info.appendChild(mk('div','bi',b.label));
+      if(b.products)info.appendChild(mk('div','bp','Products: '+b.products));
+      if(b.customers)info.appendChild(mk('div','bc','Target customers: '+b.customers));
+      row.appendChild(info);
+      var amt=mk('div','bmh-amt');
+      amt.appendChild(mk('div','bmh-orig','Tinus estimate: '+fRm(b.amount)));
+      var bi=document.createElement('input');bi.type='number';bi.name='bmh_'+r.id+'_'+i;bi.value=Math.round(b.amount);bi.dataset.orig=b.amount;bi.className='bmh-inp';
+      var bta=document.createElement('textarea');bta.name='bmhc_'+r.id+'_'+i;bta.placeholder='Commentary on any adjustment...';bta.className='bmh-ta';
+      bi.addEventListener('input',function(){
+        var orig=parseFloat(bi.dataset.orig)||0,curr=parseFloat(bi.value)||0;
+        var dev=orig>0?Math.abs(curr-orig)/orig:0;
+        if(dev>DEV_THRESH){bi.classList.add('changed');bta.classList.add('req');bta.placeholder='Commentary required - change exceeds 30%';}
+        else{bi.classList.remove('changed');bta.classList.remove('req');bta.placeholder='Commentary on any adjustment...';}
+        updateProg();
+      });
+      bta.addEventListener('input',updateProg);
+      amt.appendChild(bi);amt.appendChild(bta);row.appendChild(amt);card.appendChild(row);sec.appendChild(card);
+    });
+  }
+
+  setTimeout(function(){updateTotals(r);},50);
+  return sec;
+}
+
+function addNewRow(tbody,addRow,terr,r){
+  var idx=newIdx++;
+  var row=mk('tr','new-row');
+
+  var ntd=mk('td','');
+  var ni=document.createElement('input');ni.type='text';ni.name='newname'+idx;ni.placeholder='New customer name...';ni.className='tinput name-inp';ni.addEventListener('input',updateProg);
+  ntd.appendChild(ni);row.appendChild(ntd);
+
+  row.appendChild(mk('td','num','-'));row.appendChild(mk('td','num','-'));row.appendChild(mk('td','num','-'));
+
+  var ftd=mk('td','');
+  var fi=document.createElement('input');fi.type='number';fi.name='newfc'+idx;fi.placeholder='R forecast';fi.className='fc-inp';fi.dataset.est=0;
+  fi.addEventListener('input',function(){updateTotals(r);updateProg();});
+  ftd.appendChild(fi);row.appendChild(ftd);
+  row.appendChild(mk('td','num','New'));
+
+  var ctd=mk('td','');
+  var ta=document.createElement('textarea');ta.name='newcmt'+idx;ta.placeholder='Describe this account and rationale for FY27 target...';ta.className='cc-ta req-cmt';
+  var rn=mk('div','rn','Commentary required for all new accounts');rn.style.display='block';
+  var del=document.createElement('button');del.type='button';del.className='del-btn';del.textContent='x';
+  del.onclick=function(){row.remove();updateTotals(r);updateProg();};
+  ctd.appendChild(ta);ctd.appendChild(rn);ctd.appendChild(del);row.appendChild(ctd);
+
+  tbody.insertBefore(row,addRow);ni.focus();
+}
+
+function checkDev(idx,fi,ta,rn,est){
+  var val=parseFloat(fi.value)||0,e=parseFloat(est)||0;
+  var dtd=document.getElementById('delta'+idx);
+  if(e===0){if(dtd)dtd.textContent='New';fi.classList.remove('dw','df');ta.classList.remove('req-cmt');rn.style.display='none';return;}
+  var dev=Math.abs(val-e)/e,pct=(val-e)/e*100;
+  if(dtd){
+    var cls=Math.abs(pct)>30?'dbadge df2':Math.abs(pct)>15?'dbadge dw2':'dbadge dok';
+    dtd.innerHTML='<span class="'+cls+'">'+(pct>0?'+':'')+pct.toFixed(0)+'%</span>';
+  }
+  if(dev>DEV_THRESH){fi.classList.add('df');fi.classList.remove('dw');ta.classList.add('req-cmt');rn.style.display='block';}
+  else if(dev>0.15){fi.classList.add('dw');fi.classList.remove('df');ta.classList.remove('req-cmt');rn.style.display='none';}
+  else{fi.classList.remove('dw','df');ta.classList.remove('req-cmt');rn.style.display='none';}
+}
+
+function updateTotals(r){
+  var total=0;
+  document.querySelectorAll('input[name^="cfc"],input[name^="newfc"]').forEach(function(fi){total+=parseFloat(fi.value)||0;});
+  var target=r.final_target||0,gap=target-total;
+  var fEl=document.getElementById('st-fc');if(fEl){fEl.textContent=fRm(total);fEl.style.color=total>=target?'var(--green)':'var(--red)';}
+  var gEl=document.getElementById('st-gap');if(gEl){gEl.textContent=gap>0?'+'+fRm(gap)+' needed':fRm(Math.abs(gap))+' over';gEl.style.color=gap<=0?'var(--green)':'var(--red)';}
+  var ttl=document.getElementById('total-fc');if(ttl)ttl.textContent=fR(total);
+}
+
+function buildSecC(r){
+  var sec=mk('div','section');
+  var hdr=mk('div','sec-hdr');hdr.appendChild(mk('div','sec-tag','Section C'));hdr.appendChild(mk('h2','','Strategic & Commercial Insight'));sec.appendChild(hdr);
+  sec.appendChild(mk('div','sec-desc','These 5 questions capture strategic intelligence for budget planning, competitive positioning, and commercial support priorities.'));
+  sec.appendChild(buildS1());sec.appendChild(buildS2());sec.appendChild(buildS3());
+  sec.appendChild(buildQ({n:'S4',txt:'One Change to Sell More - If you could change ONE thing about how Tru-Trac supports you, what would have the biggest impact on your ability to sell more in FY2027?',type:'ta',ph:'Describe the change and why it matters...'}));
+  var s4b=mk('div','qcard');s4b.appendChild(mk('div','qnum','S4b'));s4b.appendChild(mk('div','qtext','Estimate the revenue impact if this change were made:'));
+  var rw=mk('div','');rw.style.cssText='display:flex;align-items:center;gap:8px;margin-top:4px';
+  rw.appendChild(mk('span','','R '));var si=document.createElement('input');si.type='number';si.name='S4val';si.className='tinput';si.style.width='180px';si.addEventListener('input',updateProg);rw.appendChild(si);rw.appendChild(mk('span','','/year'));s4b.appendChild(rw);sec.appendChild(s4b);
+  sec.appendChild(buildQ({n:'S5',txt:'Untapped Opportunity - What product or market opportunity do you see that Tru-Trac is currently missing?',type:'ta',ph:'Opportunity description, estimated value, timeline...'}));
+  return sec;
+}
+
+function buildS1(){
+  var card=mk('div','qcard');card.appendChild(mk('div','qnum','S1'));card.appendChild(mk('div','qtext','New Business Pipeline - Name your top 3 target NEW customers or dormant accounts to reactivate for FY2027.'));
+  var t=mk('table','rtable');var th=mk('thead');var hr=mk('tr');
+  ['Customer Name','Industry','Est. FY2027 Value','Confidence','Key Action'].forEach(function(h){hr.appendChild(mk('th','',h));});th.appendChild(hr);t.appendChild(th);
+  var tb=mk('tbody');
+  [1,2,3].forEach(function(i){
+    var row=mk('tr');
+    [['S1c'+i,'Customer'],['S1i'+i,'Industry'],['S1v'+i,'R value']].forEach(function(x){var td=mk('td');var inp2=document.createElement('input');inp2.type='text';inp2.name=x[0];inp2.placeholder=x[1];inp2.addEventListener('input',updateProg);td.appendChild(inp2);row.appendChild(td);});
+    var td4=mk('td');td4.appendChild(mkSel('S1cf'+i,['- Select -','High','Medium','Low']));row.appendChild(td4);
+    var td5=mk('td');var inp3=document.createElement('input');inp3.type='text';inp3.name='S1a'+i;inp3.placeholder='Next step';inp3.addEventListener('input',updateProg);td5.appendChild(inp3);row.appendChild(td5);
+    tb.appendChild(row);
+  });
+  t.appendChild(tb);card.appendChild(t);return card;
+}
+
+function buildS2(){
+  var card=mk('div','qcard');card.appendChild(mk('div','qnum','S2'));card.appendChild(mk('div','qtext','Biggest Obstacles - Select ALL that apply:'));
+  var grid=mk('div','cbgrid');
+  ['Our prices are too high vs competitors','Slow quotation turnaround from head office','Long delivery lead times from factory','Product quality or warranty issues','Competitors locking us out with long-term contracts','Bribery / corruption at customer sites','No vendor numbers at key target accounts','Mining industry downturn in my territory','Insufficient technical support / engineering backup','Product range gaps - we do not offer what they need','Poor brand awareness in my territory','Currency / FX making us uncompetitive','Customer budget freezes or capex delays','Internal capacity constraints - cannot supply fast enough','Other (please specify below)'].forEach(function(o){
+    var lbl=mk('label','opt');lbl.appendChild(mkChk('S2',o));lbl.appendChild(mk('span','',o));grid.appendChild(lbl);});
+  card.appendChild(grid);
+  var l2=mk('label','');l2.style.cssText='display:block;font-size:.76rem;font-weight:600;color:var(--ink2);margin:12px 0 4px';l2.textContent='For your top 2 obstacles, explain the situation and accounts affected:';card.appendChild(l2);
+  card.appendChild(mkInp('S2fup','textarea','Explain...'));return card;
+}
+
+function buildS3(){
+  var card=mk('div','qcard');card.appendChild(mk('div','qnum','S3'));card.appendChild(mk('div','qtext','Competitive Displacement Risk - Which accounts are most at risk of losing volume to a competitor in the next 12 months?'));
+  var t=mk('table','rtable');var th=mk('thead');var hr=mk('tr');
+  ['Account','Competitor','Revenue at Risk','Reason','What We Need to Do'].forEach(function(h){hr.appendChild(mk('th','',h));});th.appendChild(hr);t.appendChild(th);
+  var tb=mk('tbody');
+  [1,2,3].forEach(function(i){
+    var row=mk('tr');
+    ['S3a'+i,'S3co'+i,'S3r'+i,'S3re'+i,'S3d'+i].forEach(function(n,pi){
+      var td=mk('td');var inp2=document.createElement('input');inp2.type='text';inp2.name=n;inp2.placeholder=['Account','Competitor','R value','Reason','Defence'][pi];inp2.addEventListener('input',updateProg);td.appendChild(inp2);row.appendChild(td);});
+    tb.appendChild(row);});
+  t.appendChild(tb);card.appendChild(t);return card;
+}
+
+function updateProg(){
+  var cards=document.querySelectorAll('.qcard');var answered=0;
+  cards.forEach(function(c){
+    var r=c.querySelector('input[type=radio]:checked');
+    var cb=c.querySelector('input[type=checkbox]:checked');
+    var tx=Array.from(c.querySelectorAll('textarea,input[type=text],input[type=number]')).some(function(e){return e.value.trim().length>1;});
+    if(r||cb||tx)answered++;
+  });
+  var pct=cards.length>0?Math.round(answered/cards.length*100):0;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('ppct').textContent=pct+'%';
+}
+
+function buildSubmit(r){
+  var box=mk('div','submit-box');
+  box.appendChild(mk('h3','','Ready to submit?'));
+  box.appendChild(mk('p','','Review all customer forecasts. Any change over 30% requires commentary. New accounts require commentary. Once submitted your responses go directly to the budgeting team.'));
+  var btn=document.createElement('button');btn.className='btn-sub';btn.textContent='Submit FY2027 Forecast';
+  btn.onclick=function(){submitSurvey(r);};box.appendChild(btn);
+  var stat=mk('div','');stat.id='sub-status';box.appendChild(stat);return box;
+}
+
+function submitSurvey(r){
+  var missing=0;
+  document.querySelectorAll('textarea.req-cmt').forEach(function(ta){if(!ta.value.trim())missing++;});
+  document.querySelectorAll('textarea.req').forEach(function(ta){if(!ta.value.trim())missing++;});
+  if(missing>0){alert('Please add required commentary (highlighted in red) before submitting. '+missing+' field(s) still need commentary.');return;}
+  var btn=document.querySelector('.btn-sub');var stat=document.getElementById('sub-status');
+  btn.disabled=true;btn.textContent='Submitting...';
+  var data={rep_id:r.id,rep_name:r.full,rep_role:r.role,submitted_at:new Date().toISOString()};
+  document.querySelectorAll('input[type=radio]:checked').forEach(function(e){data[e.name]=e.value;});
+  var cbg={};document.querySelectorAll('input[type=checkbox]:checked').forEach(function(e){if(!cbg[e.name])cbg[e.name]=[];cbg[e.name].push(e.value);});
+  Object.entries(cbg).forEach(function(x){data[x[0]]=x[1].join(' | ');});
+  document.querySelectorAll('textarea,input[type=text],input[type=number]').forEach(function(e){if(e.name)data[e.name]=e.value;});
+  document.querySelectorAll('select').forEach(function(e){if(e.name&&e.value&&e.value!=='- Select -')data[e.name]=e.value;});
+  if(SCRIPT_URL==="YOUR_GOOGLE_APPS_SCRIPT_URL_HERE"){
+    console.log('Survey data:',data);stat.className='ok';stat.textContent='Demo mode - data logged to console. Replace SCRIPT_URL to go live.';btn.textContent='Done (Demo)';return;
+  }
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    .then(function(){stat.className='ok';stat.textContent='Submitted. Thank you, '+r.full+'.';btn.textContent='Submitted';})
+    .catch(function(e){stat.className='err';stat.textContent='Submission failed: '+e.message;btn.disabled=false;btn.textContent='Retry';});
+}
+</script>
+</body>
+</html>
